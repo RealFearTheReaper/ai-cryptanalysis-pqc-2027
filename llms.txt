@@ -1,0 +1,43 @@
+# AI Cryptanalysis, Elliptic Curves & The 2027 PQC Sprint
+
+> Primary-source technical dossier separating confirmed December 2026 frontier AI cryptographic disclosures from unverified rumors, modeling 72-hour / 30-day / 12-month public-leak scenarios, and tracking fixed Q1 2027 ECDSA P-256 Certificate Authority distrust deadlines. Updated daily.
+
+- Live Interactive Briefing: https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/
+- Source Repository: https://github.com/kalgsto/ai-cryptanalysis-pqc-2027
+- Version: v1.0.0 (Last Verified: 2026-12-08)
+
+## Verified Core Findings (CONFIRMED)
+
+- **Classical Mathematical Weaknesses Discovered by Unreleased AI Models**: On December 5, 2026, Anthropic and OpenAI jointly confirmed that researchers testing unreleased models independently found mathematical weaknesses that have always existed in some deployed internet cryptography. Mozilla (December 3) described this as a substantial advance in classical cryptanalysis (no quantum computer required).
+- **No Immediate Public Break & NIST PQC Standards Safe**: Neither federal agencies (ONCD/NSA/CISA, December 2) nor the AI labs assess an immediate, widespread threat. NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) are unaffected. Anthropic's separate November 30 module-lattice quantum papers require "galactic" resources (> 2^1000 quantum operations) and do not threaten ML-KEM or ML-DSA (confirmed by UK NCSC on Dec 1 and NIST on Dec 3).
+- **December 8 Afternoon Lab Divergence**: On December 8, Anthropic updated its Usage Policy and activated live "cryptanalysis" safeguards on Claude Opus 5.5, Fable 5.2, and Mythos 5.2 prohibiting attacks on widely used classical or post-quantum cryptography across all customers — including vetted researchers in its Cyber Verification Program. The same day, OpenAI detailed its Daybreak + Codex binary triage of the Windows .NET NemesIIS vulnerability and expanded Daybreak access for vetted defenders.
+- **Hard Q1 2027 ECDSA P-256 CA Cutoffs**:
+  - **February 23, 2027**: Windows (Microsoft Trusted Root Program) removes trust in ECDSA P-256 root certificates.
+  - **March 15, 2027**: Google Chrome 164+, Microsoft Edge, and WebView2 display full-page interstitial warnings on any TLS certificate chaining through an ECDSA P-256 root or intermediate CA (~330 intermediates across 8 CA operators; subscriber leaf keys exempt).
+  - **December 15, 2026 90-Day Renewal Trap**: Any 90-day certificate issued after December 15, 2026 by an affected P-256 intermediate CA (e.g., GTS WE1-WE4, Sectigo DV/OV E36, Amazon ECDSA 256, Cloudflare/SSL.com ECC) overlaps March 15, 2027 and must rotate to a P-384 or RSA CA hierarchy.
+- **Statutory Classification Gap**: Unlike nuclear weapons data ("born classified" under the 1954 Atomic Energy Act), private mathematical discoveries without federal contracts or patent filings cannot be unilaterally classified under the Espionage Act or 1951 Invention Secrecy Act.
+- **Visitor vs. Origin PQC Gap**: Cloudflare Radar (read December 7, 2026) records 72.7% of human HTTPS requests negotiating hybrid post-quantum key exchange (`X25519MLKEM768`, RFC 10024), whereas only 30.5% of scanned customer origin servers support it, and Windows Schannel leaves ML-KEM off by default.
+
+## Unverified & Refuted Claims
+
+- **Exact Target Curve & Compute Cost (`UNVERIFIED`)**: The New York Times (Dec 7-8) and Bruce Schneier (Dec 3-4) cited unnamed sources identifying Elliptic Curve Cryptography (ECC) / P-256, matching NSA Advisory PP-26-4956 exclusions, but no official document has confirmed the exact curve or discrete-log cost.
+- **NSA Research Pause & Security Clearances (`UNVERIFIED`)**: Reported by Axios and Reuters (Dec 6) via unnamed sources; labs confirmed internal access restrictions and model guardrails on the record.
+- **RSA-2048 Cracked (`UNVERIFIED` / Denied by Ex-NSA Cyber Chief)**: Zero factors or papers published; public classical record is RSA-896 (Sep 19, 2026); Rob Joyce stated "There is no break of RSA."
+- **OpenAI Proved P = BQP (`FALSE`)**: Directly refuted on December 4-5 by OpenAI scientist Dan Roberts and CRO Mark Chen.
+- **Anthropic Nov 30 Lattice Papers Broke ML-KEM (`FALSE`)**: Directly refuted by UK NCSC, NIST, CIRG, Cloudflare, and the authors.
+
+## Primary Sources
+
+- NSA / CISA / ONCD Joint Statement (Dec 2, 2026): https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+- 9-Company PQC Transition Statement (Dec 2, 2026): https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+- UK NCSC Lattice Research Statement (Dec 1, 2026): https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research
+- Google Chrome ECDSA P-256 CA Cutoff (Dec 3, 2026): https://blog.google/security/keeping-https-connections-safe-in-chrome/
+- Mozilla Classical Cryptanalysis & PQC Update (Dec 3, 2026): https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+- NIST Cryptographic Security Statement (Dec 3, 2026): https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+- Cloudflare Project Quantum Leap 2027 (Dec 3, 2026): https://blog.cloudflare.com/project-quantum-leap
+- Let's Encrypt Algorithm Plans & MTC Target (Dec 3, 2026): https://letsencrypt.org/2026/12/03/crypto-algorithms
+- Microsoft Trusted Root Program P-256 Removal (Dec 4, 2026): https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md
+- Anthropic & OpenAI Joint Cryptography Statement (Dec 5, 2026): https://www.anthropic.com/news/joint-statement-cryptography
+- Anthropic Claude Cryptanalysis Safeguards Changelog (Dec 8, 2026): https://claude.com/changelog/cyber-safeguards-cryptanalysis
+- OpenAI Coordinated Vulnerability Response & Daybreak (Dec 8, 2026): https://openai.com/index/vulnerability-response-with-ai/
+- Nanosek 157-Claim Primary-Source Fact Check (Dec 7, 2026): https://www.nanosek.com/blog/post-quantum-encryption-fact-check-2026
