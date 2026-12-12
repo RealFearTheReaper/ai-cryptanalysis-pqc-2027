@@ -2,6 +2,16 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.2.1] - 2026-12-12
+
+### Added
+- Added `Ctrl+K` / `Cmd+K` quick-jump Command Palette across all sections, actions, 28 chronology milestones, and 18 graded claims, plus full site-wide WCAG 2.2 SC 1.4.13 tooltips on section tabs, epistemic badges, table headers, and filter controls.
+
+### Fixed
+- Moved the Executive Hero and scannable 4-row Latest Shifts feed inside View 1 (`#panel-analysis`) with a compact deadline context bar on Tabs 2–5 so tab navigation renders target sections immediately above the fold.
+- Enforced closed-tooltip `pointer-events: none` safety, dynamic `scroll-margin-top` focus clearance (WCAG 2.2 SC 2.4.11), `>= 44x44px` coarse-pointer touch targets, and a slim mobile sticky tab bar reclaiming 137px of vertical reading room on `390x844` screens.
+- Flattened nested card-inside-card containers on the Hero KPI strip and CLI Command Builder, raised metadata pills to a `12px` minimum floor, and updated stale KPI/callout/clipboard summary labels to match four-browser March 15 convergence.
+
 ## [v1.2.0] - 2026-12-12
 
 ### Added

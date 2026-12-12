@@ -4,7 +4,7 @@
 
 - Live Interactive Briefing: https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/
 - Source Repository: https://github.com/kalgsto/ai-cryptanalysis-pqc-2027
-- Version: v1.2.0 (Last Verified: 2026-12-12)
+- Version: v1.2.1 (Last Verified: 2026-12-12)
 
 ## Verified Core Findings (CONFIRMED)
 

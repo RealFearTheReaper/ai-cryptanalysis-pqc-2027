@@ -56,6 +56,7 @@
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
       --header-h: 64px;
+      --sticky-offset: 124px;
     }
 
     body.theme-light {
@@ -105,7 +106,12 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--sticky-offset, 124px) + 14px);
       -webkit-text-size-adjust: 100%;
+    }
+
+    [id], a[href], button, input, select, textarea, summary, [tabindex="0"] {
+      scroll-margin-top: calc(var(--sticky-offset, 124px) + 14px);
     }
 
     body {
@@ -156,12 +162,16 @@
     }
 
     /* Header & Utility Bar */
-    .site-header {
+    .site-chrome {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .site-header {
+      background: var(--bg-canvas);
     }
 
     .header-inner {
@@ -255,6 +265,7 @@
     .nav-wrap {
       border-top: 1px solid var(--border-subtle);
       background: var(--bg-surface);
+      position: relative;
     }
 
     .nav-tabs {
@@ -264,10 +275,16 @@
       display: flex;
       gap: 4px;
       overflow-x: auto;
-      scrollbar-width: thin;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
+      flex: 0 0 auto;
       appearance: none;
       background: transparent;
       border: none;
@@ -299,8 +316,8 @@
 
     .tab-num {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 1px 5px;
+      font-size: 0.75rem;
+      padding: 1px 6px;
       border-radius: 4px;
       background: var(--bg-elevated);
       color: var(--text-muted);
@@ -313,13 +330,40 @@
       padding: 28px 20px 64px;
     }
 
-    /* Hero Banner */
-    .hero-block {
+    /* Compact Context Strip on Tabs 2-5 */
+    .context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      border-radius: 8px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: clamp(20px, 3vw, 32px);
+      font-size: 0.80rem;
+      color: var(--text-secondary);
+    }
+
+    .context-strip-dates {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .context-strip-dates strong {
+      color: var(--text-primary);
+    }
+
+    /* Flattened Editorial Hero (Zero Card-Inside-Card Nesting) */
+    .hero-block {
+      padding: 4px 0 24px;
       margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .meta-row {
@@ -359,15 +403,20 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
+      min-height: 24px;
+      padding: 3px 8px;
       border-radius: 4px;
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       white-space: nowrap;
       vertical-align: middle;
+    }
+
+    .badge[data-tip] {
+      cursor: help;
     }
 
     .badge-ok {
@@ -395,15 +444,18 @@
     }
 
     .term-chip {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 1px 6px;
+      min-height: 24px;
+      padding: 2px 7px;
       border-radius: 4px;
       background: var(--bg-elevated);
       border: 1px dotted var(--border-strong);
       font-family: var(--font-mono);
-      font-size: 0.84em;
+      font-size: max(0.75rem, 0.84em);
+      line-height: 1.35;
       color: var(--text-primary);
       cursor: help;
     }
@@ -417,10 +469,11 @@
     }
 
     .kpi-card {
-      background: var(--bg-recessed);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-border);
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 15px 17px;
     }
 
     .kpi-label {
@@ -462,13 +515,57 @@
     }
 
     .callout-title {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-size: 1.02rem;
       font-weight: 700;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      text-wrap: balance;
+    }
+
+    /* Scannable Digest Rows (Replaces Wall-of-Text Update Paragraphs) */
+    .digest-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .digest-item {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      align-items: baseline;
+    }
+
+    .digest-item:first-child {
+      padding-top: 2px;
+      border-top: none;
+    }
+
+    .digest-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .digest-body {
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    .digest-body strong {
+      color: var(--text-primary);
     }
 
     /* Section Panels */
@@ -476,7 +573,7 @@
       scroll-margin-top: 120px;
     }
 
-    .view-section + .view-section {
+    .view-section:not([hidden]) ~ .view-section:not([hidden]) {
       margin-top: 40px;
       padding-top: 32px;
       border-top: 1px solid var(--border-subtle);
@@ -660,9 +757,9 @@
       display: inline-block;
       margin-top: 6px;
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      padding: 2px 6px;
+      padding: 2px 7px;
       background: var(--bg-recessed);
       border-radius: 4px;
       border: 1px solid var(--border-subtle);
@@ -686,11 +783,38 @@
     }
 
     .tl-links {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 0.81rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    .action-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.80rem;
+      font-weight: 500;
+      transition: background-color 130ms ease-out, border-color 130ms ease-out;
+    }
+
+    .action-link-pill:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      opacity: 1;
+    }
+
+    .prose a {
+      display: inline-block;
+      padding: 1px 0;
     }
 
     /* Crisis Phase Cards */
@@ -766,6 +890,12 @@
       white-space: nowrap;
     }
 
+    th[data-tip] {
+      cursor: help;
+      text-decoration: underline dotted var(--border-strong);
+      text-underline-offset: 4px;
+    }
+
     tr:last-child td {
       border-bottom: none;
     }
@@ -827,8 +957,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 200;
-      max-width: 300px;
+      z-index: 250;
+      max-width: min(310px, calc(100vw - 16px));
       padding: 8px 11px;
       border-radius: 6px;
       background: var(--bg-floating);
@@ -839,15 +969,16 @@
       line-height: 1.45;
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
+      pointer-events: none !important;
       transform: scale(0.97);
+      transform-origin: bottom center;
       transition: opacity 130ms ease-out, transform 130ms ease-out;
     }
 
     .custom-tooltip.is-open {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
+      pointer-events: auto !important;
       transform: scale(1);
     }
 
@@ -863,7 +994,100 @@
       background: oklch(1 0 0 / 0.14);
       border: 1px solid oklch(1 0 0 / 0.22);
       font-family: var(--font-mono);
-      font-size: 0.70rem;
+      font-size: 0.75rem;
+    }
+
+    /* Command Palette Modal (Ctrl+K / Cmd+K) */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: oklch(0 0 0 / 0.58);
+      display: none;
+      pointer-events: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(48px, 10vh, 96px) 16px 24px;
+    }
+
+    .cmd-backdrop.is-open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .cmd-dialog {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 18px 48px oklch(0 0 0 / 0.52);
+      overflow: hidden;
+      animation: cmdIn 150ms ease-out;
+    }
+
+    @keyframes cmdIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .cmd-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-recessed);
+    }
+
+    .cmd-search-input {
+      flex: 1;
+      min-height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .cmd-list {
+      max-height: 340px;
+      overflow-y: auto;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 11px;
+      min-height: 40px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cmd-item:hover,
+    .cmd-item[aria-selected="true"] {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .cmd-item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     /* Accessible Toast */
@@ -905,7 +1129,26 @@
 
     /* Responsive Mobile & Coarse Touch */
     @media (max-width: 760px) {
-      .timeline-item {
+      /* Unpin bulky top masthead on mobile; pin ONLY the compact section tab bar (~48px vs 185px!) */
+      .site-chrome {
+        display: contents;
+      }
+      .site-header {
+        position: static;
+      }
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .nav-tabs {
+        padding: 0 12px;
+        mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+      }
+      .timeline-item,
+      .digest-item {
         grid-template-columns: 1fr;
         gap: 6px;
       }
@@ -913,7 +1156,7 @@
         padding: 10px 14px;
       }
       .main-wrap {
-        padding: 18px 14px 48px;
+        padding: 16px 14px 48px;
       }
     }
 
@@ -922,11 +1165,26 @@
       .tab-btn,
       .seg-btn,
       .text-input,
-      .select-input {
+      .select-input,
+      .action-link-pill,
+      .cmd-item {
         min-height: 44px;
+        min-width: 44px;
       }
+      .badge[data-tip],
       .term-chip {
-        padding: 3px 7px;
+        position: relative;
+      }
+      .badge[data-tip]::after,
+      .term-chip::after {
+        content: "";
+        position: absolute;
+        left: -4px;
+        right: -4px;
+        top: 50%;
+        height: 44px;
+        min-width: 44px;
+        transform: translateY(-50%);
       }
     }
 
@@ -946,10 +1204,13 @@
         line-height: 1.55;
       }
       .site-header,
+      .nav-wrap,
+      .context-strip,
       .filter-bar,
       .seg-group,
       .toast-status,
       .custom-tooltip,
+      .cmd-backdrop,
       .no-print {
         display: none !important;
       }
@@ -996,126 +1257,153 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to briefing content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </span>
-        <div>
-          <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
-          <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 12, 2026 (10:14 EST)</div>
+  <div class="site-chrome">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
+            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 12, 2026 (11:05 EST)</div>
+          </div>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" id="btn-cmd-palette" class="btn" data-tip="Quick-jump to any section, milestone, claim, or action" data-kbd="Ctrl+K">
+            <span>Jump / Search</span>
+          </button>
+          <button type="button" id="btn-read-all" class="btn" aria-pressed="false" data-tip="Expand all five sections onto one continuous page for reading or printing" data-kbd="R">
+            <span>Read All</span>
+          </button>
+          <button type="button" id="btn-theme" class="btn" aria-pressed="false" data-tip="Toggle high-contrast light paper preview (grayscale-safe)" data-kbd="L">
+            <span>Light Paper</span>
+          </button>
+          <button type="button" id="btn-copy-brief" class="btn" data-tip="Copy a concise sourced executive summary to the clipboard" data-kbd="C">
+            <span>Copy Brief</span>
+          </button>
+          <button type="button" id="btn-print" class="btn" data-tip="Print full briefing with black-toner grayscale formatting" data-kbd="P">
+            <span>Print</span>
+          </button>
         </div>
       </div>
-
-      <div class="utility-actions">
-        <button type="button" id="btn-read-all" class="btn" aria-pressed="false" data-tip="Expand all five sections onto one continuous page for reading or printing" data-kbd="R">
-          <span>Read All</span>
-        </button>
-        <button type="button" id="btn-theme" class="btn" aria-pressed="false" data-tip="Toggle high-contrast light paper preview (grayscale-safe)" data-kbd="L">
-          <span>Light Paper</span>
-        </button>
-        <button type="button" id="btn-copy-brief" class="btn" data-tip="Copy a 95-word sourced executive summary to the clipboard" data-kbd="C">
-          <span>Copy Brief</span>
-        </button>
-        <button type="button" id="btn-print" class="btn" data-tip="Print full briefing with black-toner grayscale formatting" data-kbd="P">
-          <span>Print</span>
-        </button>
-      </div>
-    </div>
+    </header>
 
     <div class="nav-wrap">
       <nav class="nav-tabs" role="tablist" aria-label="Briefing sections">
-        <button type="button" role="tab" id="tab-analysis" class="tab-btn" aria-selected="true" aria-controls="panel-analysis" data-view="analysis">
+        <button type="button" role="tab" id="tab-analysis" class="tab-btn" aria-selected="true" tabindex="0" aria-controls="panel-analysis" data-view="analysis" data-tip="Executive overview, 4 technical pillars, and PQC adoption chart" data-kbd="1">
           <span class="tab-num">1</span> Executive Analysis
         </button>
-        <button type="button" role="tab" id="tab-chronology" class="tab-btn" aria-selected="false" aria-controls="panel-chronology" data-view="chronology">
+        <button type="button" role="tab" id="tab-chronology" class="tab-btn" aria-selected="false" tabindex="-1" aria-controls="panel-chronology" data-view="chronology" data-tip="Filterable timeline of 28 disclosures, debunks, and 2027 cutoffs" data-kbd="2">
           <span class="tab-num">2</span> Master Chronology
         </button>
-        <button type="button" role="tab" id="tab-crisis" class="tab-btn" aria-selected="false" aria-controls="panel-crisis" data-view="crisis">
+        <button type="button" role="tab" id="tab-crisis" class="tab-btn" aria-selected="false" tabindex="-1" aria-controls="panel-crisis" data-view="crisis" data-tip="72-hour, 30-day, and 12-month public-leak stress-test scenario" data-kbd="3">
           <span class="tab-num">3</span> Leak Crisis Timeline
         </button>
-        <button type="button" role="tab" id="tab-ledger" class="tab-btn" aria-selected="false" aria-controls="panel-ledger" data-view="ledger">
+        <button type="button" role="tab" id="tab-ledger" class="tab-btn" aria-selected="false" tabindex="-1" aria-controls="panel-ledger" data-view="ledger" data-tip="Searchable primary-source fact-check table across 18 claims" data-kbd="4">
           <span class="tab-num">4</span> Claims &amp; Sources Ledger
         </button>
-        <button type="button" role="tab" id="tab-playbook" class="tab-btn" aria-selected="false" aria-controls="panel-playbook" data-view="playbook">
+        <button type="button" role="tab" id="tab-playbook" class="tab-btn" aria-selected="false" tabindex="-1" aria-controls="panel-playbook" data-view="playbook" data-tip="Platform P-256 CA cutoff matrix and read-only OpenSSL / PowerShell 7 checks" data-kbd="5">
           <span class="tab-num">5</span> 2027 Readiness Playbook
         </button>
       </nav>
     </div>
-  </header>
+  </div>
 
   <main id="main-content" class="main-wrap">
-    <!-- Hero Summary -->
-    <section class="hero-block" aria-labelledby="hero-heading">
-      <div class="meta-row">
-        <span class="badge badge-ok">✓ Primary-Source Grounded</span>
-        <span>Scope: Nov 15 – Dec 12, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+    <!-- Compact Context Bar (Shown ONLY on Tabs 2-5 so tab content appears immediately above the fold) -->
+    <div id="subview-context-strip" class="context-strip" hidden>
+      <div class="context-strip-dates tabular">
+        <span><strong>Jan 15:</strong> Apple Signing Cutoff &amp; Cloudflare Reissue</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>Feb 23:</strong> Windows P-256 Roots</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>Mar 15:</strong> Chrome, Edge, Apple &amp; Firefox CA Block</span>
       </div>
-      <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
-      <div class="prose">
-        <p>
-          Between October and November 2026, researchers testing unreleased frontier models at Anthropic and OpenAI independently uncovered mathematical weaknesses in deployed public-key cryptography — requiring <strong>no quantum computer</strong>. Following confidential briefings to federal agencies, the National Security Agency (NSA), CISA, and nine major technology providers urged an immediate acceleration to <span class="term-chip" tabindex="0" data-tip="NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) algorithms built on structured lattices and hashes rather than factoring or elliptic curves.">NIST Post-Quantum Cryptography (PQC)</span>, while browser and OS vendors set hard Q1 2027 deadlines to strip trust from <span class="term-chip" tabindex="0" data-tip="NIST prime256v1 / secp256r1 elliptic curve providing ~128-bit classical security; widely used in WebPKI intermediate CAs, TLS, JWTs, and passkeys.">ECDSA P-256</span> Certificate Authority (CA) keys.
-        </p>
-        <p>
-          No live operational break has been demonstrated in public, and both federal officials and the AI labs state there is <strong>no immediate, widespread public threat</strong>. However, the episode marks a historic inflection point: classical cryptanalysis driven by frontier AI is now compressing multi-year migration schedules into a 90-day operational sprint.
-        </p>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Public Break Demonstrated</div>
-          <div class="kpi-value tabular">0 Public Exploits</div>
-          <div class="kpi-note">Target algorithm and compute cost remain undisclosed; NIST ML-KEM &amp; ML-DSA standards are unaffected.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Windows P-256 Root Cutoff</div>
-          <div class="kpi-value tabular">Feb 23, 2027</div>
-          <div class="kpi-note">Microsoft Trusted Root Program removes trust in ECDSA P-256 root certificates on Windows.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Chrome &amp; Edge CA Cutoff</div>
-          <div class="kpi-value tabular">Mar 15, 2027</div>
-          <div class="kpi-note">All four major root programs — Chrome 164+, Edge/WebView2, Apple (iOS/macOS), and Firefox — distrust ECDSA P-256 CA chains.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Visitor vs. Origin PQC Gap</div>
-          <div class="kpi-value tabular">72.7% vs. 30.5%</div>
-          <div class="kpi-note">Human HTTPS traffic to Cloudflare using hybrid PQC vs. scanned origin servers supporting it (Dec 2026).</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Breaking Dec 8 Afternoon Callout -->
-    <aside class="callout" aria-labelledby="dec8-update-heading">
-      <h2 id="dec8-update-heading" class="callout-title">
-        <span class="badge badge-ok">✓ Updated · Dec 10–12</span>
-        <span>Universal March 15 Browser Convergence (Apple &amp; Firefox Join Chrome/Edge) + Cloudflare Jan 15 Mass Reissue</span>
-      </h2>
-      <div class="prose">
-        <p>
-          Two primary disclosures landed on the afternoon of <strong>Tuesday, December 8, 2026</strong>, hours after <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html" target="_blank" rel="noopener noreferrer">The New York Times reported</a> that the October–November discoveries targeted Elliptic Curve Cryptography (ECC):
-        </p>
-        <p>
-          <strong>1. Anthropic Prohibits Cryptanalysis Across All Users:</strong> In <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">an official Usage Policy and safeguard update</a>, Anthropic activated live model blocks across <strong>Claude Opus 5.5</strong>, <strong>Fable 5.2</strong>, and <strong>Mythos 5.2</strong> prohibiting attempts to break widely used classical or post-quantum cryptography or solve the underlying math problems. Remarkably, the ban applies <strong>even to vetted security researchers inside Anthropic's Cyber Verification Program</strong>, and Anthropic warned the classifiers may trigger false positives on benign number theory and computational complexity research.
-        </p>
-        <p>
-          <strong>2. OpenAI Scales Vetted Defender Tooling:</strong> On the same day, OpenAI published <a href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener noreferrer">Scaling a Coordinated Response to Critical Vulnerabilities</a>, detailing how Codex and its <strong>Daybreak</strong> models traced the multi-product Windows .NET <code>NemesIIS</code> RCE chain across Exchange and SharePoint with Searchlight Cyber — emphasizing expanded <strong>Daybreak</strong> and <strong>Patch the Planet</strong> access for trusted defenders as the offensive discovery window narrows.
-        </p>
-        <p>
-          <strong>3. Dec 10 Mobile &amp; CA Expansion (Android + Let's Encrypt):</strong> On <strong>December 10, 2026</strong>, Google confirmed in <a href="https://blog.google/security/post-quantum-security-on-android/" target="_blank" rel="noopener noreferrer">Post-quantum security on Android</a> that <strong>Android</strong> is aligning with Chrome's March 15, 2027 ECDSA P-256 CA timeline, urging app developers to drop root/intermediate certificate pinning, migrate backend CAs off P-256, and prioritize <code>X25519MLKEM768</code> alongside Android 17 / Pixel 11 hardware-backed <code>ML-DSA</code>. The same day, <a href="https://letsencrypt.org/2026/12/10/eoy-letter-2026" target="_blank" rel="noopener noreferrer">Let's Encrypt Executive Director Josh Aas</a> confirmed its €1M Sovereign Tech Agency-backed Merkle Tree Certificates rollout remains on track for early 2027.
-        </p>
-        <p>
-          <strong>4. Universal Browser Cutoff &amp; Cloudflare Mass Reissue (Dec 10–11):</strong> <a href="https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62" target="_blank" rel="noopener noreferrer">Apple Root Program Policy v2.1</a> (Section 1.7.1, effective Dec 10) bars CAs from signing subscriber certs with P-256 keys starting <strong>January 15, 2027</strong> and blocks all P-256 CA certs across every trust purpose on <strong>March 15, 2027</strong>. Mozilla <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c" target="_blank" rel="noopener noreferrer">aligned Firefox on March 15, 2027</a> the same day. On <strong>December 11</strong>, <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener noreferrer">Cloudflare announced</a> it is reissuing 100M+ managed edge certificates onto P-384 chains (and P-384 leaf keys) by <strong>January 15, 2027</strong>, while <a href="https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime" target="_blank" rel="noopener noreferrer">Google Trust Services</a> cut P-256 intermediate cert lifetimes from 90 days to 60 days.
-        </p>
-      </div>
-    </aside>
+      <button type="button" id="btn-back-overview" class="btn" data-tip="Return to Executive Overview and KPI cards" data-kbd="1">
+        <span>← Overview</span>
+      </button>
+    </div>
 
     <!-- VIEW 1: EXECUTIVE ANALYSIS -->
     <section id="panel-analysis" class="view-section" role="tabpanel" aria-labelledby="tab-analysis">
+      <!-- Flattened Editorial Hero Summary -->
+      <div class="hero-block" aria-labelledby="hero-heading">
+        <div class="meta-row">
+          <span class="badge badge-ok" tabindex="0" data-tip="Every claim in this dossier is linked directly to official vendor, agency, or repository documents; unnamed-source reports are labeled UNVERIFIED.">✓ Primary-Source Grounded</span>
+          <span>Scope: Nov 15 – Dec 12, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+        </div>
+        <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
+        <div class="prose">
+          <p>
+            Between October and November 2026, researchers testing unreleased frontier models at Anthropic and OpenAI independently uncovered mathematical weaknesses in deployed public-key cryptography — requiring <strong>no quantum computer</strong>. Following confidential briefings to federal agencies, the National Security Agency (NSA), CISA, and nine major technology providers urged an immediate acceleration to <span class="term-chip" tabindex="0" data-tip="NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) algorithms built on structured lattices and hashes rather than factoring or elliptic curves.">NIST Post-Quantum Cryptography (PQC)</span>, while browser and OS vendors set hard Q1 2027 deadlines to strip trust from <span class="term-chip" tabindex="0" data-tip="NIST prime256v1 / secp256r1 elliptic curve providing ~128-bit classical security; widely used in WebPKI intermediate CAs, TLS, JWTs, and passkeys.">ECDSA P-256</span> Certificate Authority (CA) keys.
+          </p>
+          <p>
+            No live operational break has been demonstrated in public, and both federal officials and the AI labs state there is <strong>no immediate, widespread public threat</strong>. However, the episode marks a historic inflection point: classical cryptanalysis driven by frontier AI is now compressing multi-year migration schedules into a 90-day operational sprint.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Public Break Demonstrated</div>
+            <div class="kpi-value tabular">0 Public Exploits</div>
+            <div class="kpi-note">Target algorithm and compute cost remain undisclosed; NIST ML-KEM &amp; ML-DSA standards are unaffected.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Windows P-256 Root Cutoff</div>
+            <div class="kpi-value tabular">Feb 23, 2027</div>
+            <div class="kpi-note">Microsoft Trusted Root Program removes trust in ECDSA P-256 root certificates on Windows.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">4-Browser P-256 CA Cutoff</div>
+            <div class="kpi-value tabular">Mar 15, 2027</div>
+            <div class="kpi-note">All four major root programs — Chrome 164+, Edge/WebView2, Apple (iOS/macOS), and Firefox — distrust ECDSA P-256 CA chains.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Visitor vs. Origin PQC Gap</div>
+            <div class="kpi-value tabular">72.7% vs. 30.5%</div>
+            <div class="kpi-note">Human HTTPS traffic to Cloudflare using hybrid PQC vs. scanned origin servers supporting it (Dec 2026).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scannable Breaking Updates Feed -->
+      <aside class="callout" aria-labelledby="dec8-update-heading">
+        <h2 id="dec8-update-heading" class="callout-title">
+          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 12, 2026.">✓ Latest Verified Shifts · Dec 8–12</span>
+          <span>Universal March 15 Browser Convergence, Cloudflare 100M+ Reissue &amp; Lab Safeguard Split</span>
+        </h2>
+        <ul class="digest-list">
+          <li class="digest-item">
+            <span class="digest-date">Dec 11 · CDN/CA</span>
+            <div class="digest-body">
+              <strong>Cloudflare Jan 15 Mass Reissue &amp; GTS 60-Day Cap:</strong> <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener noreferrer">Cloudflare is reissuing 100M+ managed edge certs</a> onto P-384 chains and leaf keys by <strong>Jan 15, 2027</strong> (with 14x faster BoringSSL P-384 signing), while <a href="https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime" target="_blank" rel="noopener noreferrer">Google Trust Services</a> cut P-256 intermediate cert validity from 90 to 60 days.
+            </div>
+          </li>
+          <li class="digest-item">
+            <span class="digest-date">Dec 10 · WebPKI</span>
+            <div class="digest-body">
+              <strong>Apple, Firefox, Android &amp; Let's Encrypt Align:</strong> <a href="https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62" target="_blank" rel="noopener noreferrer">Apple Policy v2.1</a> bans P-256 CA subscriber signing on <strong>Jan 15, 2027</strong> and blocks all P-256 CAs on <strong>Mar 15, 2027</strong>; <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c" target="_blank" rel="noopener noreferrer">Firefox</a> and <a href="https://blog.google/security/post-quantum-security-on-android/" target="_blank" rel="noopener noreferrer">Android</a> aligned on March 15; and <a href="https://letsencrypt.org/2026/12/10/eoy-letter-2026" target="_blank" rel="noopener noreferrer">Let's Encrypt</a> confirmed early-2027 Merkle Tree Certificates.
+            </div>
+          </li>
+          <li class="digest-item">
+            <span class="digest-date">Dec 8 PM · Labs</span>
+            <div class="digest-body">
+              <strong>Anthropic Universal Cryptanalysis Ban:</strong> <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Anthropic activated live blocks</a> across <strong>Claude Opus 5.5</strong>, <strong>Fable 5.2</strong>, and <strong>Mythos 5.2</strong> banning attacks on classical or PQ cryptography — even for vetted Cyber Verification Program researchers, after <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html" target="_blank" rel="noopener noreferrer">NYT reported</a> an ECC focus.
+            </div>
+          </li>
+          <li class="digest-item">
+            <span class="digest-date">Dec 8 PM · Defense</span>
+            <div class="digest-body">
+              <strong>OpenAI Expands Vetted Defender Access:</strong> <a href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener noreferrer">OpenAI detailed Daybreak + Codex</a> binary tracing of the Windows .NET <code>NemesIIS</code> RCE chain and expanded <strong>Daybreak</strong> and <strong>Patch the Planet</strong> access for trusted defenders.
+            </div>
+          </li>
+        </ul>
+      </aside>
       <div class="section-head">
         <h2 class="section-title">1. Executive Analysis: Separating Verified Signal from Cryptographic Noise</h2>
         <p class="section-desc">Four evidence-backed pillars explaining the mathematical discovery, why 256-bit elliptic curves are at the center, the 2015 NSA historical echo, and the statutory classification gap.</p>
@@ -1138,7 +1426,7 @@
           <h3>B. Why the Technical Breadcrumbs Converge on 256-Bit Elliptic Curves</h3>
           <div class="prose">
             <p>
-              Neither the federal government nor the AI labs have officially named the affected curve or published its attack complexity (<span class="badge badge-warn">◆ Unverified Curve &amp; Cost</span>). However, three independent lines of primary evidence point directly toward 256-bit elliptic-curve constructions:
+              Neither the federal government nor the AI labs have officially named the affected curve or published its attack complexity (<span class="badge badge-warn" tabindex="0" data-tip="Reported via unnamed briefed sources in press coverage, not yet confirmed in an official government or AI lab technical paper.">◆ Unverified Curve &amp; Cost</span>). However, three independent lines of primary evidence point directly toward 256-bit elliptic-curve constructions:
             </p>
             <p>
               First, NSA Advisory <code>PP-26-4956</code> (Dec 2) instructed operators to inventory algorithms outside CNSA 1.0/2.0 — specifically calling out "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography" while omitting RSA-3072/4096. Second, within 48 hours, <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Google Chrome (Dec 3)</a> and <a href="https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md" target="_blank" rel="noopener noreferrer">Microsoft (Dec 4)</a> announced hard February–March 2027 cutoffs distrusting ECDSA P-256 CA keys, while <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla</a> promoted P-384 ahead of X25519 and P-256 whenever <span class="term-chip" tabindex="0" data-tip="IETF RFC 10024 hybrid TLS 1.3 key exchange combining classical X25519 with post-quantum ML-KEM-768; secure as long as either component holds.">X25519MLKEM768</span> is unavailable. Third, <a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html" target="_blank" rel="noopener noreferrer">The New York Times (Dec 7–8)</a> reported via briefed sources that Anthropic's October breakthrough and OpenAI's November replication sit inside Elliptic Curve Cryptography.
@@ -1153,7 +1441,7 @@
           <h3>C. The 2015 NSA Suite B Shift &amp; The Statutory Classification Gap</h3>
           <div class="prose">
             <p>
-              As noted in the December 7–8 <em>New York Times</em> reporting and cryptographic commentary, the NSA abruptly pivoted away from Suite B 256-bit curves in August 2015, advising National Security Systems to jump straight to P-384 and RSA-3072 while awaiting post-quantum standards. Whether frontier AI models independently rediscovered a decade-old classified mathematical shortcut or uncovered an entirely new algebraic reduction remains <span class="badge badge-warn">◆ Unverified</span>.
+              As noted in the December 7–8 <em>New York Times</em> reporting and cryptographic commentary, the NSA abruptly pivoted away from Suite B 256-bit curves in August 2015, advising National Security Systems to jump straight to P-384 and RSA-3072 while awaiting post-quantum standards. Whether frontier AI models independently rediscovered a decade-old classified mathematical shortcut or uncovered an entirely new algebraic reduction remains <span class="badge badge-warn" tabindex="0" data-tip="Plausible historical hypothesis noted by cryptographers, without declassified NSA confirmation.">◆ Unverified</span>.
             </p>
             <p>
               Critically, the crisis exposed a major U.S. legal blind spot highlighted by former NSA General Counsel Glenn S. Gerstell. Under the <span class="term-chip" tabindex="0" data-tip="Under the 1954 Atomic Energy Act, nuclear weapons design information is 'born classified' even if discovered privately; no equivalent statute covers pure mathematics or AI cryptanalysis.">Atomic Energy Act of 1954</span>, nuclear weapons physics is "born classified" even if derived by private citizens. Pure mathematics and private AI cryptanalysis have no equivalent statute: the Espionage Act covers government secrets, and the Invention Secrecy Act of 1951 applies only when an inventor files a patent. Consequently, the NSA could <em>ask</em> Anthropic, OpenAI, and Google to restrict research — and per December 6 Axios/Reuters reporting is weighing security-clearance and "first-look" rules — but currently lacks unilateral statutory power to classify private mathematical proofs.
@@ -1184,9 +1472,9 @@
             </div>
           </div>
           <div class="seg-group" role="group" aria-label="Chart series selector">
-            <button type="button" class="seg-btn chart-mode-btn" data-series="both" aria-pressed="true">Compare Visitor vs. Origin</button>
-            <button type="button" class="seg-btn chart-mode-btn" data-series="visitors" aria-pressed="false">Visitor HTTPS (72.7%)</button>
-            <button type="button" class="seg-btn chart-mode-btn" data-series="origins" aria-pressed="false">Scanned Origins (30.5%)</button>
+            <button type="button" class="seg-btn chart-mode-btn" data-series="both" aria-pressed="true" data-tip="Plot browser-to-edge and CDN-to-origin post-quantum adoption curves together">Compare Visitor vs. Origin</button>
+            <button type="button" class="seg-btn chart-mode-btn" data-series="visitors" aria-pressed="false" data-tip="Isolate human browser HTTPS requests negotiating X25519MLKEM768 at Cloudflare's edge">Visitor HTTPS (72.7%)</button>
+            <button type="button" class="seg-btn chart-mode-btn" data-series="origins" aria-pressed="false" data-tip="Isolate scanned customer origin servers supporting post-quantum key exchange">Scanned Origins (30.5%)</button>
           </div>
         </div>
 
@@ -1227,7 +1515,7 @@
 
         <div style="display:flex; align-items:center; gap:10px;">
           <span id="tl-count-readout" class="brand-sub tabular" aria-live="polite">Showing 28 of 28</span>
-          <button type="button" id="tl-reset-btn" class="btn">Reset</button>
+          <button type="button" id="tl-reset-btn" class="btn" data-tip="Restore all 28 chronology milestones across every domain and epistemic grade">Reset</button>
         </div>
       </div>
 
@@ -1243,22 +1531,22 @@
 
       <div class="callout callout-warn">
         <div class="callout-title">
-          <span class="badge badge-warn">◆ Conditional Scenario Forecast</span>
+          <span class="badge badge-warn" tabindex="0" data-tip="Forward-looking engineering simulation conditioned on a hypothetical public leak; distinct from confirmed historical events.">◆ Conditional Scenario Forecast</span>
           <span>Epistemic Boundary: Stress-Test Modeling vs. Current State</span>
         </div>
         <div class="prose">
           <p>
-            As of December 8, 2026, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
+            As of <span id="crisis-asof-date">December 12, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
           </p>
         </div>
       </div>
 
       <div style="margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
         <div class="seg-group" role="group" aria-label="Crisis horizon filter">
-          <button type="button" class="seg-btn crisis-filter-btn" data-phase="all" aria-pressed="true">All 3 Phases</button>
-          <button type="button" class="seg-btn crisis-filter-btn" data-phase="72h" aria-pressed="false">0–72 Hours (Shock)</button>
-          <button type="button" class="seg-btn crisis-filter-btn" data-phase="30d" aria-pressed="false">Days 4–30 (Re-Key Contention)</button>
-          <button type="button" class="seg-btn crisis-filter-btn" data-phase="12m" aria-pressed="false">Months 2–12 (Structural Shift)</button>
+          <button type="button" class="seg-btn crisis-filter-btn" data-phase="all" aria-pressed="true" data-tip="Show the complete T+0 through 12-month crisis progression">All 3 Phases</button>
+          <button type="button" class="seg-btn crisis-filter-btn" data-phase="72h" aria-pressed="false" data-tip="Immediate verification, emergency CRLSet/CRLite pushes, and exposed-key sweeps">0–72 Hours (Shock)</button>
+          <button type="button" class="seg-btn crisis-filter-btn" data-phase="30d" aria-pressed="false" data-tip="Mass ACME certificate re-issuance, JWT/SSH key rotation, and proxy bottlenecks">Days 4–30 (Re-Key Contention)</button>
+          <button type="button" class="seg-btn crisis-filter-btn" data-phase="12m" aria-pressed="false" data-tip="Merkle Tree Certificates rollout, embedded ROM tail, and Bitcoin consensus forks">Months 2–12 (Structural Shift)</button>
         </div>
       </div>
 
@@ -1269,47 +1557,47 @@
         <table>
           <thead>
             <tr>
-              <th>Protocol / System Class</th>
-              <th>Recorded Traffic Risk</th>
-              <th>Live Forgery / MITM Risk</th>
-              <th>Primary Mitigation Path</th>
+              <th tabindex="0" data-tip="Cryptographic protocol, PKI hierarchy, or hardware trust layer">Protocol / System Class</th>
+              <th tabindex="0" data-tip="Retroactive decryption exposure for packet captures recorded prior to migration (Harvest Now, Decrypt Later)">Recorded Traffic Risk</th>
+              <th tabindex="0" data-tip="Active impersonation or signature-forgery risk if 256-bit elliptic-curve private keys become recoverable">Live Forgery / MITM Risk</th>
+              <th tabindex="0" data-tip="Concrete standards-based upgrade that eliminates 256-bit ECC exposure">Primary Mitigation Path</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>TLS 1.3 Hybrid (<span class="term-chip" tabindex="0" data-tip="Combines X25519 + ML-KEM-768 via RFC 10024; session key remains confidential even if X25519 is broken.">X25519MLKEM768</span>)</strong></td>
-              <td><span class="badge badge-ok">✓ Protected</span><br>ML-KEM-768 half holds even if X25519 falls.</td>
-              <td><span class="badge badge-warn">◆ CA-Dependent</span><br>Exposed only if certificate chain uses a forgeable P-256 CA key.</td>
+              <td><span class="badge badge-ok" tabindex="0" data-tip="Hybrid RFC 10024 derivation stays confidential unless both X25519 and ML-KEM-768 are broken.">✓ Protected</span><br>ML-KEM-768 half holds even if X25519 falls.</td>
+              <td><span class="badge badge-warn" tabindex="0" data-tip="Confidentiality holds, but server identity depends on the issuing CA key in the X.509 chain.">◆ CA-Dependent</span><br>Exposed only if certificate chain uses a forgeable P-256 CA key.</td>
               <td>Keep TLS 1.3 active; ensure CA chain uses RSA-3072/4096 or ECDSA P-384.</td>
             </tr>
             <tr>
               <td><strong>Classical TLS (Win10 <span class="term-chip" tabindex="0" data-tip="Windows native TLS provider; defaults to classical ECDHE (X25519/P-256) on Windows 10 and unconfigured Windows 11.">Schannel</span>, TLS 1.2, Decrypting Proxies)</strong></td>
-              <td><span class="badge badge-err">✕ High Exposure</span><br>Previously recorded classical X25519 / P-256 handshakes become decryptable.</td>
-              <td><span class="badge badge-err">✕ High Exposure</span><br>Active MITM feasible if server/CA relies on P-256 signatures.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Classical ECDHE handshakes without ML-KEM can be decrypted retroactively if passive captures exist.">✕ High Exposure</span><br>Previously recorded classical X25519 / P-256 handshakes become decryptable.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Forgeable P-256 signatures permit active man-in-the-middle impersonation during TLS handshakes.">✕ High Exposure</span><br>Active MITM feasible if server/CA relies on P-256 signatures.</td>
               <td>Prefer P-384 / RSA-3072+ classically; upgrade proxies (PAN-OS 12.1.2+, FortiOS 7.6.5+) &amp; origins to OpenSSL 3.5+.</td>
             </tr>
             <tr>
               <td><strong>WebPKI P-256 Intermediate &amp; Root CAs</strong></td>
               <td>N/A (Authentication layer)</td>
-              <td><span class="badge badge-err">✕ Systemic Target</span><br>One cracked P-256 intermediate CA key allows arbitrary domain cert issuance.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Compromising a single intermediate CA key allows forging valid certificates for arbitrary domains.">✕ Systemic Target</span><br>One cracked P-256 intermediate CA key allows arbitrary domain cert issuance.</td>
               <td>Emergency CRLite / OneCRL / Disallowed CTL push; migrate to P-384 or RSA chains ahead of Mar 15, 2027.</td>
             </tr>
             <tr>
               <td><strong>SSH, WireGuard, OIDC JWTs (<code>ES256</code>) &amp; FIDO2 Passkeys</strong></td>
-              <td><span class="badge badge-warn">◆ Mixed</span><br>OpenSSH 10+ uses ML-KEM hybrid by default; standard WireGuard lacks native PQC KEM.</td>
-              <td><span class="badge badge-err">✕ High on Static Keys</span><br><code>ssh-ed25519</code> host/user keys, <code>ES256</code> OAuth tokens, and P-256 passkey public keys face forgery if public key is known.</td>
+              <td><span class="badge badge-warn" tabindex="0" data-tip="Protection varies by protocol version: OpenSSH 10+ defaults to hybrid ML-KEM, whereas stock WireGuard relies on Curve25519.">◆ Mixed</span><br>OpenSSH 10+ uses ML-KEM hybrid by default; standard WireGuard lacks native PQC KEM.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Long-lived static 256-bit public keys can be targeted offline to forge authentication signatures.">✕ High on Static Keys</span><br><code>ssh-ed25519</code> host/user keys, <code>ES256</code> OAuth tokens, and P-256 passkey public keys face forgery if public key is known.</td>
               <td>Layer Rosenpass / PQ-PSK over WireGuard; rotate JWT signing to <code>ES384</code> / <code>RS256</code>; deploy RSA-4096 / P-384 SSH keys.</td>
             </tr>
             <tr>
               <td><strong>Bitcoin (<code>secp256k1</code> — if attack generalizes across 256-bit curves)</strong></td>
               <td>Public ledger (all history visible)</td>
-              <td><span class="badge badge-err">✕ ~4M–7.2M BTC Exposed</span><br><span class="term-chip" tabindex="0" data-tip="Pay-to-Public-Key (Satoshi-era), bare multisig, Taproot (P2TR), and any reused address publish raw public keys on-chain. Unspent P2WPKH/P2PKH hide keys behind SHA-256 + RIPEMD-160 until broadcast.">Exposed-pubkey UTXOs</span> vulnerable at rest; hashed addresses face mempool race on spend.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Outputs whose raw secp256k1 public key is already visible on-chain (P2PK, P2TR, bare multisig, and reused addresses).">✕ ~4M–7.2M BTC Exposed</span><br><span class="term-chip" tabindex="0" data-tip="Pay-to-Public-Key (Satoshi-era), bare multisig, Taproot (P2TR), and any reused address publish raw public keys on-chain. Unspent P2WPKH/P2PKH hide keys behind SHA-256 + RIPEMD-160 until broadcast.">Exposed-pubkey UTXOs</span> vulnerable at rest; hashed addresses face mempool race on spend.</td>
               <td>Avoid address reuse &amp; key-path Taproot; store in cold unspent P2WPKH/P2WSH; adopt BIP-360 / PQC witness soft fork.</td>
             </tr>
             <tr>
               <td><strong>Embedded IoT, Medical &amp; Silicon Root-of-Trust</strong></td>
               <td>Device-dependent</td>
-              <td><span class="badge badge-err">✕ Multi-Year Tail</span><br>Immutable mask-ROM bootloaders burning P-256 / Ed25519 keys cannot be patched in software.</td>
+              <td><span class="badge badge-err" tabindex="0" data-tip="Silicon mask-ROM roots of trust cannot be upgraded over the air and require network isolation or hardware replacement.">✕ Multi-Year Tail</span><br>Immutable mask-ROM bootloaders burning P-256 / Ed25519 keys cannot be patched in software.</td>
               <td>Network segmentation, mTLS PQC gateways/tunnels, and hardware lifecycle replacement under CNSA 2.0.</td>
             </tr>
           </tbody>
@@ -1343,7 +1631,7 @@
 
         <div style="display:flex; align-items:center; gap:10px;">
           <span id="ledger-count" class="brand-sub tabular" aria-live="polite">18 of 18 shown</span>
-          <button type="button" id="ledger-reset" class="btn">Clear</button>
+          <button type="button" id="ledger-reset" class="btn" data-tip="Clear search query and restore all 18 graded claims">Clear</button>
         </div>
       </div>
 
@@ -1351,10 +1639,10 @@
         <table>
           <thead>
             <tr>
-              <th style="width:28%;">Claim / Viral Statement</th>
-              <th style="width:15%;">Epistemic Verdict</th>
-              <th style="width:41%;">Primary Evidence &amp; Nuance</th>
-              <th style="width:16%;">Primary Source</th>
+              <th style="width:28%;" tabindex="0" data-tip="Exact statement circulating across agency advisories, press coverage, or social media">Claim / Viral Statement</th>
+              <th style="width:15%;" tabindex="0" data-tip="Confirmed = proved in primary docs; Unverified = unnamed sources only; Disputed = contested causation; False = refuted on the record">Epistemic Verdict</th>
+              <th style="width:41%;" tabindex="0" data-tip="Direct primary-source verification, scope limits, and technical nuance">Primary Evidence &amp; Nuance</th>
+              <th style="width:16%;" tabindex="0" data-tip="Direct link to the authoritative document or primary fact-check record">Primary Source</th>
             </tr>
           </thead>
           <tbody id="ledger-tbody"></tbody>
@@ -1363,7 +1651,7 @@
 
       <div id="ledger-empty" class="empty-state" hidden>
         <p>No claims match your current search and verdict filter.</p>
-        <button type="button" id="ledger-empty-reset" class="btn btn-primary">Reset All Ledger Filters</button>
+        <button type="button" id="ledger-empty-reset" class="btn btn-primary" data-tip="Clear search query and verdict filter">Reset All Ledger Filters</button>
       </div>
     </section>
 
@@ -1376,12 +1664,12 @@
 
       <div class="callout callout-warn">
         <div class="callout-title">
-          <span class="badge badge-warn">◆ Immediate Action Window</span>
+          <span class="badge badge-warn" tabindex="0" data-tip="Operational renewal boundary 90 days prior to the universal March 15, 2027 browser P-256 CA distrust.">◆ Immediate Action Window</span>
           <span>The December 15, 2026 "90-Day Renewal Trap"</span>
         </div>
         <div class="prose">
           <p>
-            Standard ACME TLS certificates have a <strong>90-day validity window</strong> (and AWS ACM certificates last 198 days). Any 90-day certificate issued after <strong>December 15, 2026</strong> by an affected ECDSA P-256 intermediate CA (such as Google Trust Services <code>WE1–WE4</code>, Sectigo <code>DV/OV E36</code>, Amazon <code>ECDSA 256</code>, or Cloudflare/SSL.com ECC Issuing CAs) will still be live on <strong>March 15, 2027</strong> — triggering full-page security warnings in Chrome 164+, Edge, and WebView2 apps <em>before</em> its scheduled expiration unless the issuing CA hierarchy switches to P-384 or RSA.
+            Standard ACME TLS certificates have a <strong>90-day validity window</strong> (and AWS ACM certificates last 198 days). Any 90-day certificate issued after <strong>December 15, 2026</strong> by an affected ECDSA P-256 intermediate CA (such as Sectigo <code>DV/OV E36</code>, Amazon <code>ECDSA 256</code>, or custom uploaded chains) overlaps <strong>March 15, 2027</strong> — triggering blocks across Chrome 164+, Edge/WebView2, Apple, and Firefox <em>before</em> expiration unless reissued under a P-384 or RSA hierarchy. (Note: <a href="https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime" target="_blank" rel="noopener noreferrer">Google Trust Services</a> capped P-256 intermediates to 60 days on Dec 11, and <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener noreferrer">Cloudflare</a> is auto-reissuing managed edge certs to P-384 by Jan 15.)
           </p>
         </div>
       </div>
@@ -1390,10 +1678,10 @@
         <table>
           <thead>
             <tr>
-              <th>Platform / Root Program</th>
-              <th>Enforcement Date</th>
-              <th>Exact Scope of Distrust</th>
-              <th>Subscriber Leaf P-256 Impact</th>
+              <th tabindex="0" data-tip="Operating system, browser engine, or public Certificate Authority root store">Platform / Root Program</th>
+              <th tabindex="0" data-tip="UTC cutoff date when issuance bans or trust-store blocks take effect">Enforcement Date</th>
+              <th tabindex="0" data-tip="Which root or intermediate CA certificates trigger warnings or connection blocks">Exact Scope of Distrust</th>
+              <th tabindex="0" data-tip="Whether your own server's end-entity leaf P-256 key is blocked on that date">Subscriber Leaf P-256 Impact</th>
             </tr>
           </thead>
           <tbody>
@@ -1443,9 +1731,9 @@
         </table>
       </div>
 
-      <!-- Interactive Read-Only Command Generator -->
-      <div class="rail-article">
-        <h3>Interactive Read-Only TLS &amp; P-256 CA Chain Command Builder</h3>
+      <!-- Interactive Read-Only Command Generator (Flattened: single-level elevation) -->
+      <div style="margin-top:28px; padding-top:22px; border-top:1px solid var(--border-subtle);">
+        <h3 style="margin:0 0 6px; font-size:1.12rem;">Interactive Read-Only TLS &amp; P-256 CA Chain Command Builder</h3>
         <p style="margin:0 0 14px; color:var(--text-secondary); max-width:65ch;">
           Enter any public hostname you operate to generate safe, read-only client probes verifying (1) TLS 1.3 <code>X25519MLKEM768</code> support, (2) intermediate CA curve keys for the March 15, 2027 cutoff, and (3) local Windows Trusted Root P-256 exposure.
         </p>
@@ -1458,7 +1746,7 @@
         <div class="cmd-card">
           <div class="cmd-top">
             <span class="cmd-title">1. OpenSSL 3.5+ — Verify Server Hybrid PQC (<code>X25519MLKEM768</code>)</span>
-            <button type="button" class="btn copy-cmd-btn" data-target="cmd-pqc">Copy Command</button>
+            <button type="button" class="btn copy-cmd-btn" data-target="cmd-pqc" data-tip="Copy read-only OpenSSL 3.5+ hybrid ML-KEM handshake probe">Copy Command</button>
           </div>
           <pre id="cmd-pqc" class="code-pre"></pre>
         </div>
@@ -1466,7 +1754,7 @@
         <div class="cmd-card">
           <div class="cmd-top">
             <span class="cmd-title">2. OpenSSL — Inspect Full Certificate Chain for P-256 CA Keys (Mar 15, 2027 Rule)</span>
-            <button type="button" class="btn copy-cmd-btn" data-target="cmd-chain">Copy Command</button>
+            <button type="button" class="btn copy-cmd-btn" data-target="cmd-chain" data-tip="Copy read-only OpenSSL certificate chain curve and OID inspection command">Copy Command</button>
           </div>
           <pre id="cmd-chain" class="code-pre"></pre>
         </div>
@@ -1474,7 +1762,7 @@
         <div class="cmd-card">
           <div class="cmd-top">
             <span class="cmd-title">3. PowerShell 7 (Windows) — Read-Only Local Trusted Root P-256 Audit (Feb 23, 2027 Rule)</span>
-            <button type="button" class="btn copy-cmd-btn" data-target="cmd-win">Copy Command</button>
+            <button type="button" class="btn copy-cmd-btn" data-target="cmd-win" data-tip="Copy read-only PowerShell 7 scan of local Windows Root CA certificates">Copy Command</button>
           </div>
           <pre id="cmd-win" class="code-pre"></pre>
         </div>
@@ -1482,14 +1770,25 @@
     </section>
 
     <footer class="site-footer">
-      <div>
-        Epistemic Discipline Standard: Primary sources linked directly; unnamed-source claims marked <strong>UNVERIFIED</strong>.
-        · <a href="https://github.com/kalgsto/ai-cryptanalysis-pqc-2027" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-        · <a href="https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt ↗</a>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <span>Epistemic Discipline Standard: Primary sources linked directly; unnamed-source claims marked <strong>UNVERIFIED</strong>.</span>
+        <a class="action-link-pill" href="https://github.com/kalgsto/ai-cryptanalysis-pqc-2027" target="_blank" rel="noopener noreferrer" data-tip="View public repository, release history, and source code on GitHub">GitHub Repo ↗</a>
+        <a class="action-link-pill" href="https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/llms.txt" target="_blank" rel="noopener noreferrer" data-tip="Open concise machine-readable Markdown summary for AI agents">llms.txt ↗</a>
       </div>
-      <div class="tabular">Keyboard: <strong>1–5</strong> sections · <strong>/</strong> search ledger · <strong>R</strong> read all · <strong>L</strong> light theme</div>
+      <div class="tabular">Keyboard: <strong>Ctrl+K</strong> jump · <strong>1–5</strong> tabs · <strong>/</strong> search ledger · <strong>R</strong> read all · <strong>L</strong> light paper</div>
     </footer>
   </main>
+
+  <!-- Keyboard Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-search-label" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-search-bar">
+        <label id="cmd-search-label" for="cmd-input" class="field-label" style="margin:0; white-space:nowrap;">Jump / Action:</label>
+        <input type="search" id="cmd-input" class="cmd-search-input" placeholder="Type a section, date, CA, curve, or action (Esc to close)…" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="cmd-results" class="cmd-list" role="listbox" aria-label="Quick navigation and actions"></div>
+    </div>
+  </div>
 
   <!-- Shared Accessible WCAG 2.2 SC 1.4.13 Tooltip & Status Toast -->
   <div id="app-tooltip" role="tooltip" class="custom-tooltip" aria-hidden="true"></div>
@@ -1500,7 +1799,7 @@
       'use strict';
 
       /* === BRIEFING_DATA_START === */
-      var BRIEFING_META = { version: '1.2.0', lastUpdated: '2026-12-12 10:14 EST', lastCheckedDate: '2026-12-12' };
+      var BRIEFING_META = { version: '1.2.1', lastUpdated: '2026-12-12 11:05 EST', lastCheckedDate: '2026-12-12' };
       var PQC_RADAR_SERIES = [
         { label: 'Jan 26', visitor: 59.4, origin: 9.5 },
         { label: 'Feb 26', visitor: 64.3, origin: 9.9 },
@@ -2017,15 +2316,15 @@
 
       function gradeBadgeHtml(grade) {
         if (grade === 'CONFIRMED') {
-          return '<span class="badge badge-ok">✓ Confirmed</span>';
+          return '<span class="badge badge-ok" tabindex="0" data-tip="Proved directly in an official government advisory, browser root policy, CA notice, or AI lab publication.">✓ Confirmed</span>';
         }
         if (grade === 'UNVERIFIED') {
-          return '<span class="badge badge-warn">◆ Unverified</span>';
+          return '<span class="badge badge-warn" tabindex="0" data-tip="Reported via unnamed sources or technical inference without an official primary technical proof.">◆ Unverified</span>';
         }
         if (grade === 'DISPUTED') {
-          return '<span class="badge badge-info">≈ Disputed</span>';
+          return '<span class="badge badge-info" tabindex="0" data-tip="Underlying data is real, but causal attribution is contested across credible analysts.">≈ Disputed</span>';
         }
-        return '<span class="badge badge-err">✕ False</span>';
+        return '<span class="badge badge-err" tabindex="0" data-tip="Directly refuted on the record by primary authorities or mathematical parameters.">✕ False</span>';
       }
 
       function sanitizeHostname(raw) {
@@ -2078,12 +2377,24 @@
       }
 
       /* ---------------- Renderers ---------------- */
-      function renderViews() {
+      function updateStickyOffset() {
+        var isMobile = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+        var stickyEl = isMobile ? document.querySelector('.nav-wrap') : document.querySelector('.site-chrome');
+        var h = stickyEl ? Math.ceil(stickyEl.getBoundingClientRect().height) : 112;
+        document.documentElement.style.setProperty('--sticky-offset', Math.max(48, h) + 'px');
+      }
+
+      function renderViews(scrollTopOnSwitch) {
+        if (typeof closeTooltip === 'function') {
+          closeTooltip(true);
+        }
         var views = ['analysis', 'chronology', 'crisis', 'ledger', 'playbook'];
+        var activeTabEl = null;
         views.forEach(function (v) {
           var panel = document.getElementById('panel-' + v);
           var tab = document.getElementById('tab-' + v);
           var isVisible = state.readAll || state.activeView === v;
+          var isSelectedTab = !state.readAll && state.activeView === v;
           if (panel) {
             if (isVisible) {
               panel.removeAttribute('hidden');
@@ -2092,9 +2403,20 @@
             }
           }
           if (tab) {
-            tab.setAttribute('aria-selected', (!state.readAll && state.activeView === v) ? 'true' : 'false');
+            tab.setAttribute('aria-selected', isSelectedTab ? 'true' : 'false');
+            tab.setAttribute('tabindex', (isSelectedTab || (state.readAll && v === 'analysis')) ? '0' : '-1');
+            if (isSelectedTab) activeTabEl = tab;
           }
         });
+
+        var ctxStrip = document.getElementById('subview-context-strip');
+        if (ctxStrip) {
+          if (!state.readAll && state.activeView !== 'analysis') {
+            ctxStrip.removeAttribute('hidden');
+          } else {
+            ctxStrip.setAttribute('hidden', '');
+          }
+        }
 
         var readAllBtn = document.getElementById('btn-read-all');
         if (readAllBtn) {
@@ -2106,6 +2428,17 @@
           themeBtn.setAttribute('aria-pressed', state.lightTheme ? 'true' : 'false');
         }
         document.body.classList.toggle('theme-light', state.lightTheme);
+        updateStickyOffset();
+
+        if (activeTabEl && activeTabEl.parentElement) {
+          var nav = activeTabEl.parentElement;
+          var targetScroll = activeTabEl.offsetLeft - (nav.clientWidth / 2) + (activeTabEl.offsetWidth / 2);
+          nav.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+        }
+
+        if (scrollTopOnSwitch) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
       }
 
       function renderChart() {
@@ -2198,7 +2531,7 @@
           box.innerHTML =
             '<div class="empty-state">' +
             '<p>No timeline milestones match that domain and epistemic grade combination.</p>' +
-            '<button type="button" id="tl-inline-reset" class="btn btn-primary">Reset Chronology Filters</button>' +
+            '<button type="button" id="tl-inline-reset" class="btn btn-primary" data-tip="Restore all 28 chronology milestones">Reset Chronology Filters</button>' +
             '</div>';
           var inlineBtn = document.getElementById('tl-inline-reset');
           if (inlineBtn) {
@@ -2215,7 +2548,7 @@
 
         box.innerHTML = filtered.map(function (ev) {
           var linksHtml = (ev.links || []).map(function (lnk) {
-            return '<a href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lnk.text) + ' ↗</a>';
+            return '<a class="action-link-pill" href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lnk.text) + ' ↗</a>';
           }).join('');
           return (
             '<article class="timeline-item">' +
@@ -2252,7 +2585,7 @@
           }).join('');
           return (
             '<article class="crisis-phase">' +
-              '<h3><span class="badge badge-warn">' + escapeHtml(p.badge) + '</span> <span>' + escapeHtml(p.title) + '</span></h3>' +
+              '<h3><span class="badge badge-warn" tabindex="0" data-tip="Conditional post-leak simulation window assuming an actionable 256-bit ECC key-recovery method reaches public or open-weight release.">' + escapeHtml(p.badge) + '</span> <span>' + escapeHtml(p.title) + '</span></h3>' +
               '<ul class="crisis-points">' + items + '</ul>' +
             '</article>'
           );
@@ -2295,7 +2628,7 @@
               '<td><strong>' + escapeHtml(row.claim) + '</strong></td>' +
               '<td>' + gradeBadgeHtml(row.grade) + '</td>' +
               '<td>' + escapeHtml(row.evidence) + '</td>' +
-              '<td><a href="' + escapeHtml(row.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(row.sourceText) + ' ↗</a></td>' +
+              '<td><a class="action-link-pill" href="' + escapeHtml(row.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(row.sourceText) + ' ↗</a></td>' +
             '</tr>'
           );
         }).join('');
@@ -2431,11 +2764,19 @@
         if (e.target.closest('[data-tip]')) closeTooltip(true);
       });
 
+      document.addEventListener('pointerdown', function (e) {
+        if (!e.target.closest('#app-tooltip') && !e.target.closest('.term-chip')) {
+          closeTooltip(true);
+        }
+      });
+
       window.addEventListener('scroll', function () {
         if (activeTrigger && tipEl.classList.contains('is-open')) {
           positionTooltip(activeTrigger);
         }
       }, { passive: true });
+
+      window.addEventListener('resize', updateStickyOffset, { passive: true });
 
       /* ---------------- Event Wiring ---------------- */
       var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
@@ -2444,30 +2785,42 @@
           state.readAll = false;
           state.activeView = btn.getAttribute('data-view');
           updateUrlHash(state.activeView);
-          renderViews();
+          renderViews(true);
         });
         btn.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
             e.preventDefault();
-            var nextIdx = e.key === 'ArrowRight'
-              ? (idx + 1) % tabButtons.length
-              : (idx - 1 + tabButtons.length) % tabButtons.length;
-            tabButtons[nextIdx].focus();
+            var nextIdx = idx;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabButtons.length - 1;
             tabButtons[nextIdx].click();
+            tabButtons[nextIdx].focus();
           }
         });
       });
 
+      var backOverviewBtn = document.getElementById('btn-back-overview');
+      if (backOverviewBtn) {
+        backOverviewBtn.addEventListener('click', function () {
+          state.readAll = false;
+          state.activeView = 'analysis';
+          updateUrlHash('analysis');
+          renderViews(true);
+        });
+      }
+
       document.getElementById('btn-read-all').addEventListener('click', function () {
         state.readAll = !state.readAll;
         updateUrlHash(state.readAll ? 'all' : state.activeView);
-        renderViews();
+        renderViews(true);
         showToast(state.readAll ? 'Showing all 5 sections continuously.' : 'Returned to tabbed section view.');
       });
 
       document.getElementById('btn-theme').addEventListener('click', function () {
         state.lightTheme = !state.lightTheme;
-        renderViews();
+        renderViews(false);
       });
 
       document.getElementById('btn-print').addEventListener('click', function () {
@@ -2479,8 +2832,8 @@
           'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 12, 2026): ' +
           'Anthropic (Oct) and OpenAI (Nov) independently found classical mathematical weaknesses in deployed internet cryptography (reported by NYT as Elliptic Curve Cryptography; NIST ML-KEM/ML-DSA unaffected, no public break). ' +
           'On Dec 8, Anthropic banned cryptanalysis across Claude Opus 5.5, Fable 5.2, and Mythos 5.2 even for Cyber Verification researchers. ' +
-          'Hard deadlines: Windows drops ECDSA P-256 roots Feb 23, 2027; Chrome 164+, Edge, and WebView2 warn on any P-256 CA chain Mar 15, 2027. Enable TLS 1.3 X25519MLKEM768 and move off P-256 CA chains now.';
-        copyTextSafe(brief, '95-word executive brief');
+          'Hard Q1 2027 cutoffs: Jan 15 Apple bans P-256 CA subscriber signing & Cloudflare finishes reissuing 100M+ edge certs to P-384; Feb 23 Windows drops P-256 roots; Mar 15 Chrome 164+, Edge/WebView2, Apple, and Firefox distrust all P-256 CA chains.';
+        copyTextSafe(brief, 'sourced executive brief');
       });
 
       document.querySelectorAll('.chart-mode-btn').forEach(function (btn) {
@@ -2551,13 +2904,165 @@
         });
       });
 
+      /* ---------------- Command Palette (Ctrl+K / Cmd+K) ---------------- */
+      var cmdBackdrop = document.getElementById('cmd-backdrop');
+      var cmdInput = document.getElementById('cmd-input');
+      var cmdResultsEl = document.getElementById('cmd-results');
+      var cmdActiveIdx = 0;
+      var cmdCurrentItems = [];
+      var cmdReturnFocus = null;
+
+      function buildCommandItems() {
+        var base = [
+          { label: '1. Executive Analysis & PQC Chart', meta: 'Section · Key 1', run: function () { state.readAll = false; state.activeView = 'analysis'; updateUrlHash('analysis'); renderViews(true); } },
+          { label: '2. Verified Master Chronology (28 Milestones)', meta: 'Section · Key 2', run: function () { state.readAll = false; state.activeView = 'chronology'; updateUrlHash('chronology'); renderViews(true); } },
+          { label: '3. Public-Leak Crisis Timeline (72h / 30d / 12m)', meta: 'Section · Key 3', run: function () { state.readAll = false; state.activeView = 'crisis'; updateUrlHash('crisis'); renderViews(true); } },
+          { label: '4. Claims & Primary-Source Fact-Check Ledger (18 Claims)', meta: 'Section · Key 4', run: function () { state.readAll = false; state.activeView = 'ledger'; updateUrlHash('ledger'); renderViews(true); } },
+          { label: '5. 2027 Readiness Playbook & CLI Command Builder', meta: 'Section · Key 5', run: function () { state.readAll = false; state.activeView = 'playbook'; updateUrlHash('playbook'); renderViews(true); } },
+          { label: 'Toggle Read-All Continuous Page Mode', meta: 'Action · Key R', run: function () { document.getElementById('btn-read-all').click(); } },
+          { label: 'Toggle Light Paper / Dark Slate Theme', meta: 'Action · Key L', run: function () { document.getElementById('btn-theme').click(); } },
+          { label: 'Copy Sourced Executive Summary', meta: 'Action · Key C', run: function () { document.getElementById('btn-copy-brief').click(); } },
+          { label: 'Focus TLS Hostname Self-Audit Builder', meta: 'Tool · Playbook', run: function () { state.readAll = false; state.activeView = 'playbook'; updateUrlHash('playbook'); renderViews(true); var h = document.getElementById('probe-host-input'); if (h) { h.focus(); h.select(); } } }
+        ];
+        TIMELINE_EVENTS.forEach(function (ev) {
+          base.push({
+            label: ev.date + ' — ' + ev.title,
+            meta: 'Chronology · ' + ev.grade,
+            run: function () {
+              state.readAll = false;
+              state.activeView = 'chronology';
+              state.tlCat = 'ALL';
+              state.tlGrade = 'ALL';
+              document.getElementById('tl-cat-select').value = 'ALL';
+              document.getElementById('tl-grade-select').value = 'ALL';
+              renderTimeline();
+              updateUrlHash('chronology');
+              renderViews(true);
+            }
+          });
+        });
+        LEDGER_CLAIMS.forEach(function (cl) {
+          base.push({
+            label: cl.claim,
+            meta: 'Claim · ' + cl.grade,
+            run: function () {
+              state.readAll = false;
+              state.activeView = 'ledger';
+              state.ledgerGrade = 'ALL';
+              state.ledgerQuery = cl.claim.slice(0, 28);
+              document.getElementById('ledger-grade').value = 'ALL';
+              document.getElementById('ledger-search').value = state.ledgerQuery;
+              renderLedger();
+              updateUrlHash('ledger');
+              renderViews(true);
+            }
+          });
+        });
+        return base;
+      }
+
+      function renderCommandResults() {
+        var q = (cmdInput.value || '').trim().toLowerCase();
+        var all = buildCommandItems();
+        cmdCurrentItems = all.filter(function (it) {
+          return !q || it.label.toLowerCase().indexOf(q) !== -1 || it.meta.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 14);
+        if (cmdActiveIdx >= cmdCurrentItems.length) cmdActiveIdx = 0;
+
+        if (cmdCurrentItems.length === 0) {
+          cmdResultsEl.innerHTML = '<div style="padding:14px; color:var(--text-muted); font-size:0.85rem;">No matching sections, milestones, or claims.</div>';
+          return;
+        }
+        cmdResultsEl.innerHTML = cmdCurrentItems.map(function (it, i) {
+          return '<button type="button" role="option" class="cmd-item" data-cmd-idx="' + i + '" aria-selected="' + (i === cmdActiveIdx ? 'true' : 'false') + '">' +
+            '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(it.label) + '</span>' +
+            '<span class="cmd-item-meta">' + escapeHtml(it.meta) + '</span>' +
+            '</button>';
+        }).join('');
+
+        cmdResultsEl.querySelectorAll('.cmd-item').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = Number(b.getAttribute('data-cmd-idx'));
+            var chosen = cmdCurrentItems[idx];
+            closeCommandPalette(false);
+            if (chosen) chosen.run();
+          });
+        });
+      }
+
+      function openCommandPalette() {
+        closeTooltip(true);
+        cmdReturnFocus = document.activeElement;
+        cmdBackdrop.classList.add('is-open');
+        cmdBackdrop.setAttribute('aria-hidden', 'false');
+        cmdInput.value = '';
+        cmdActiveIdx = 0;
+        renderCommandResults();
+        cmdInput.focus();
+      }
+
+      function closeCommandPalette(restoreFocus) {
+        if (!cmdBackdrop.classList.contains('is-open')) return;
+        cmdBackdrop.classList.remove('is-open');
+        cmdBackdrop.setAttribute('aria-hidden', 'true');
+        if (restoreFocus && cmdReturnFocus && typeof cmdReturnFocus.focus === 'function') {
+          cmdReturnFocus.focus();
+        }
+      }
+
+      document.getElementById('btn-cmd-palette').addEventListener('click', openCommandPalette);
+      cmdBackdrop.addEventListener('click', function (e) {
+        if (e.target === cmdBackdrop) closeCommandPalette(true);
+      });
+      cmdInput.addEventListener('input', function () {
+        cmdActiveIdx = 0;
+        renderCommandResults();
+      });
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (cmdCurrentItems.length) {
+            cmdActiveIdx = (cmdActiveIdx + 1) % cmdCurrentItems.length;
+            renderCommandResults();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (cmdCurrentItems.length) {
+            cmdActiveIdx = (cmdActiveIdx - 1 + cmdCurrentItems.length) % cmdCurrentItems.length;
+            renderCommandResults();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          var chosen = cmdCurrentItems[cmdActiveIdx];
+          closeCommandPalette(false);
+          if (chosen) chosen.run();
+        }
+      });
+
       /* Keyboard Shortcuts */
       document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+          e.preventDefault();
+          if (cmdBackdrop.classList.contains('is-open')) {
+            closeCommandPalette(true);
+          } else {
+            openCommandPalette();
+          }
+          return;
+        }
         if (e.key === 'Escape') {
           if (tipEl && tipEl.classList.contains('is-open')) {
             closeTooltip(true);
             return;
           }
+          if (cmdBackdrop && cmdBackdrop.classList.contains('is-open')) {
+            e.preventDefault();
+            closeCommandPalette(true);
+            return;
+          }
+        }
+        if (cmdBackdrop && cmdBackdrop.classList.contains('is-open')) {
+          return;
         }
         var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) {
@@ -2568,14 +3073,16 @@
           e.preventDefault();
           state.readAll = false;
           state.activeView = viewMap[e.key];
-          renderViews();
+          updateUrlHash(state.activeView);
+          renderViews(true);
           return;
         }
         if (e.key === '/') {
           e.preventDefault();
           state.readAll = false;
           state.activeView = 'ledger';
-          renderViews();
+          updateUrlHash('ledger');
+          renderViews(true);
           var searchEl = document.getElementById('ledger-search');
           if (searchEl) searchEl.focus();
           return;
