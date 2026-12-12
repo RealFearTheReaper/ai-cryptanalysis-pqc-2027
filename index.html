@@ -27,7 +27,7 @@
 
       --text-primary: oklch(0.935 0.008 252);
       --text-secondary: oklch(0.765 0.014 252);
-      --text-muted: oklch(0.640 0.016 252);
+      --text-muted: oklch(0.675 0.016 252);
 
       --border-subtle: oklch(1 0 0 / 0.10);
       --border-strong: oklch(1 0 0 / 0.20);
@@ -1007,7 +1007,7 @@
         </span>
         <div>
           <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
-          <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 8, 2026 (21:00 EST)</div>
+          <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 12, 2026 (10:14 EST)</div>
         </div>
       </div>
 
@@ -1053,7 +1053,7 @@
     <section class="hero-block" aria-labelledby="hero-heading">
       <div class="meta-row">
         <span class="badge badge-ok">✓ Primary-Source Grounded</span>
-        <span>Scope: Nov 15 – Dec 8, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+        <span>Scope: Nov 15 – Dec 12, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
       </div>
       <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
       <div class="prose">
@@ -1079,7 +1079,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Chrome &amp; Edge CA Cutoff</div>
           <div class="kpi-value tabular">Mar 15, 2027</div>
-          <div class="kpi-note">Chrome 164+, Edge, and WebView2 show full-page warnings on any chain containing a P-256 CA key.</div>
+          <div class="kpi-note">All four major root programs — Chrome 164+, Edge/WebView2, Apple (iOS/macOS), and Firefox — distrust ECDSA P-256 CA chains.</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Visitor vs. Origin PQC Gap</div>
@@ -1092,8 +1092,8 @@
     <!-- Breaking Dec 8 Afternoon Callout -->
     <aside class="callout" aria-labelledby="dec8-update-heading">
       <h2 id="dec8-update-heading" class="callout-title">
-        <span class="badge badge-ok">✓ New · Dec 8 Afternoon</span>
-        <span>Diverging Lab Responses: Anthropic Enacts Universal Cryptanalysis Ban While OpenAI Expands Defender Access</span>
+        <span class="badge badge-ok">✓ Updated · Dec 10–12</span>
+        <span>Universal March 15 Browser Convergence (Apple &amp; Firefox Join Chrome/Edge) + Cloudflare Jan 15 Mass Reissue</span>
       </h2>
       <div class="prose">
         <p>
@@ -1104,6 +1104,12 @@
         </p>
         <p>
           <strong>2. OpenAI Scales Vetted Defender Tooling:</strong> On the same day, OpenAI published <a href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener noreferrer">Scaling a Coordinated Response to Critical Vulnerabilities</a>, detailing how Codex and its <strong>Daybreak</strong> models traced the multi-product Windows .NET <code>NemesIIS</code> RCE chain across Exchange and SharePoint with Searchlight Cyber — emphasizing expanded <strong>Daybreak</strong> and <strong>Patch the Planet</strong> access for trusted defenders as the offensive discovery window narrows.
+        </p>
+        <p>
+          <strong>3. Dec 10 Mobile &amp; CA Expansion (Android + Let's Encrypt):</strong> On <strong>December 10, 2026</strong>, Google confirmed in <a href="https://blog.google/security/post-quantum-security-on-android/" target="_blank" rel="noopener noreferrer">Post-quantum security on Android</a> that <strong>Android</strong> is aligning with Chrome's March 15, 2027 ECDSA P-256 CA timeline, urging app developers to drop root/intermediate certificate pinning, migrate backend CAs off P-256, and prioritize <code>X25519MLKEM768</code> alongside Android 17 / Pixel 11 hardware-backed <code>ML-DSA</code>. The same day, <a href="https://letsencrypt.org/2026/12/10/eoy-letter-2026" target="_blank" rel="noopener noreferrer">Let's Encrypt Executive Director Josh Aas</a> confirmed its €1M Sovereign Tech Agency-backed Merkle Tree Certificates rollout remains on track for early 2027.
+        </p>
+        <p>
+          <strong>4. Universal Browser Cutoff &amp; Cloudflare Mass Reissue (Dec 10–11):</strong> <a href="https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62" target="_blank" rel="noopener noreferrer">Apple Root Program Policy v2.1</a> (Section 1.7.1, effective Dec 10) bars CAs from signing subscriber certs with P-256 keys starting <strong>January 15, 2027</strong> and blocks all P-256 CA certs across every trust purpose on <strong>March 15, 2027</strong>. Mozilla <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c" target="_blank" rel="noopener noreferrer">aligned Firefox on March 15, 2027</a> the same day. On <strong>December 11</strong>, <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener noreferrer">Cloudflare announced</a> it is reissuing 100M+ managed edge certificates onto P-384 chains (and P-384 leaf keys) by <strong>January 15, 2027</strong>, while <a href="https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime" target="_blank" rel="noopener noreferrer">Google Trust Services</a> cut P-256 intermediate cert lifetimes from 90 days to 60 days.
         </p>
       </div>
     </aside>
@@ -1199,7 +1205,7 @@
         <div class="field-group">
           <label class="field-label" for="tl-cat-select">Filter by Domain</label>
           <select id="tl-cat-select" class="select-input">
-            <option value="ALL">All Domains (22 Milestones)</option>
+            <option value="ALL">All Domains (28 Milestones)</option>
             <option value="GOV">Government &amp; Standards</option>
             <option value="LABS">AI Lab Disclosures &amp; Policy</option>
             <option value="PKI">Browsers, CAs &amp; CDNs</option>
@@ -1220,7 +1226,7 @@
         </div>
 
         <div style="display:flex; align-items:center; gap:10px;">
-          <span id="tl-count-readout" class="brand-sub tabular" aria-live="polite">Showing 22 of 22</span>
+          <span id="tl-count-readout" class="brand-sub tabular" aria-live="polite">Showing 28 of 28</span>
           <button type="button" id="tl-reset-btn" class="btn">Reset</button>
         </div>
       </div>
@@ -1315,7 +1321,7 @@
     <section id="panel-ledger" class="view-section" role="tabpanel" aria-labelledby="tab-ledger" hidden>
       <div class="section-head">
         <h2 class="section-title">4. Epistemic Claims &amp; Primary-Source Fact-Check Ledger</h2>
-        <p class="section-desc">Searchable verification of 16 headline claims, viral myths, and technical disclosures graded strictly against primary documents.</p>
+        <p class="section-desc">Searchable verification of 18 headline claims, viral myths, and technical disclosures graded strictly against primary documents.</p>
       </div>
 
       <div class="filter-bar">
@@ -1327,7 +1333,7 @@
         <div class="field-group">
           <label class="field-label" for="ledger-grade">Filter Verdict</label>
           <select id="ledger-grade" class="select-input">
-            <option value="ALL">All Verdicts (16)</option>
+            <option value="ALL">All Verdicts (18)</option>
             <option value="CONFIRMED">Confirmed (Primary Proof)</option>
             <option value="UNVERIFIED">Unverified (No Public Proof)</option>
             <option value="DISPUTED">Disputed Attribution</option>
@@ -1336,7 +1342,7 @@
         </div>
 
         <div style="display:flex; align-items:center; gap:10px;">
-          <span id="ledger-count" class="brand-sub tabular" aria-live="polite">16 of 16 shown</span>
+          <span id="ledger-count" class="brand-sub tabular" aria-live="polite">18 of 18 shown</span>
           <button type="button" id="ledger-reset" class="btn">Clear</button>
         </div>
       </div>
@@ -1410,10 +1416,22 @@
               <td>Subscriber leaf keys exempt from March cutoff.</td>
             </tr>
             <tr>
+              <td><strong>Android (Android 17+ &amp; App Backends)</strong></td>
+              <td class="tabular"><strong>Aligning w/ Mar 2027</strong></td>
+              <td>Working to follow Chrome's March 15, 2027 P-256 CA timeline; adding Merkle Tree Certificates, PQC TLS upgrades, Keystore <code>ML-KEM</code>, and PQ attestation chains.</td>
+              <td>Developers advised to drop root/intermediate pinning, move off P-256 CAs, and consider migrating server keys off P-256.</td>
+            </tr>
+            <tr>
+              <td><strong>Apple (iOS, iPadOS, macOS / Safari &amp; Mail)</strong></td>
+              <td class="tabular"><strong>Jan 15 (Issuance)<br>Mar 15, 2027 (Block)</strong></td>
+              <td>Policy v2.1 (Section 1.7.1) bans P-256 CA signing of subscriber certs on <strong>Jan 15, 2027</strong> and blocks all P-256 CA certs across <em>every Trust Purpose</em> (TLS, S/MIME, signing) on <strong>Mar 15, 2027</strong>.</td>
+              <td>Subscriber leaf keys not blocked, though Apple urges CAs to stop issuing P-256 leaf certs immediately.</td>
+            </tr>
+            <tr>
               <td><strong>Mozilla Firefox</strong></td>
-              <td class="tabular">Interim Active / TBD</td>
-              <td>Promotes <code>P-384</code> ahead of <code>X25519</code> and <code>P-256</code> when <code>X25519MLKEM768</code> is unavailable; coordinating with CAs on WebPKI P-256 deprecation.</td>
-              <td>No hard distrust date announced as of Dec 8, 2026.</td>
+              <td class="tabular"><strong>Mar 15, 2027</strong></td>
+              <td>Distrusts ECDSA P-256 root and intermediate CA certificates on March 15, 2027; promotes <code>P-384</code> ahead of <code>X25519</code>/<code>P-256</code> when hybrid PQC is unavailable.</td>
+              <td>Subscriber leaf keys exempt from March 15 cutoff.</td>
             </tr>
             <tr>
               <td><strong>Let's Encrypt (ISRG) &amp; Cloudflare</strong></td>
@@ -1482,7 +1500,7 @@
       'use strict';
 
       /* === BRIEFING_DATA_START === */
-      var BRIEFING_META = { version: '1.0.0', lastUpdated: '2026-12-08 22:10 EST', lastCheckedDate: '2026-12-08' };
+      var BRIEFING_META = { version: '1.2.0', lastUpdated: '2026-12-12 10:14 EST', lastCheckedDate: '2026-12-12' };
       var PQC_RADAR_SERIES = [
         { label: 'Jan 26', visitor: 59.4, origin: 9.5 },
         { label: 'Feb 26', visitor: 64.3, origin: 9.9 },
@@ -1682,6 +1700,54 @@
           ]
         },
         {
+          date: '2026-12-10',
+          cat: 'PKI',
+          catLabel: 'Mobile & TLS',
+          grade: 'CONFIRMED',
+          title: 'Google Aligns Android With Chrome March 15, 2027 P-256 CA Timeline & Full-Stack PQC',
+          body: 'Google announces Android is working to match Chrome\'s March 15, 2027 ECDSA P-256 CA cutoff, tells developers to drop root/intermediate certificate pinning and prioritize X25519MLKEM768, and details Android 17 / Pixel 11 (Tensor G6 + Titan M3) hardware-backed ML-DSA boot, Keystore ML-KEM, and upcoming Merkle Tree Certificates.',
+          links: [{ text: 'Google Android Security Blog', url: 'https://blog.google/security/post-quantum-security-on-android/' }]
+        },
+        {
+          date: '2026-12-10',
+          cat: 'PKI',
+          catLabel: 'CA Roadmap',
+          grade: 'CONFIRMED',
+          title: 'Let\'s Encrypt Confirms Early-2027 Public MTC Launch Backed by €1M Sovereign Tech Grant',
+          body: 'ISRG Executive Director Josh Aas confirms Let\'s Encrypt pulled its Merkle Tree Certificates implementation forward from early 2027 to mid-2026 following new cryptographic research, supported by a €1M Sovereign Tech Agency investment, and remains on track for early-2027 public availability.',
+          links: [{ text: 'Let\'s Encrypt 2026 EOY Letter', url: 'https://letsencrypt.org/2026/12/10/eoy-letter-2026' }]
+        },
+        {
+          date: '2026-12-10',
+          cat: 'PKI',
+          catLabel: 'Browser & OS Policy',
+          grade: 'CONFIRMED',
+          title: 'Apple Root Program Policy v2.1 & Mozilla Firefox Lock In March 15, 2027 P-256 CA Cutoff',
+          body: 'Apple Policy v2.1 (Section 1.7.1) bars CAs from signing subscriber certs with P-256 keys starting January 15, 2027 and blocks all P-256 CA certs across every trust purpose (TLS, S/MIME, signing) on March 15, 2027. Mozilla separately announced Firefox will distrust P-256 root and intermediate CAs on March 15, 2027 — aligning all four major root programs.',
+          links: [
+            { text: 'Apple Root Program Policy v2.1', url: 'https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62' },
+            { text: 'Mozilla dev-security-policy', url: 'https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c' }
+          ]
+        },
+        {
+          date: '2026-12-11',
+          cat: 'PKI',
+          catLabel: 'CDN & Edge Rollout',
+          grade: 'CONFIRMED',
+          title: 'Cloudflare Reissues 100M+ Managed Edge Certs to P-384 by Jan 15 & Ships 14x Faster BoringSSL',
+          body: 'Cloudflare confirms it is reissuing over 100 million managed edge certificates onto P-384 CA chains AND P-384 leaf keys by January 15, 2027, warns custom-cert customers to replace P-256 chains before February 23, unveils 14x faster P-384 BoringSSL assembly optimizations, and schedules PQ Cloudflare Tunnel + private ML-DSA Origin CA certs for Jan–Feb 2027.',
+          links: [{ text: 'Cloudflare Blog (Dec 11)', url: 'https://blog.cloudflare.com/pq-your-domain/' }]
+        },
+        {
+          date: '2026-12-11',
+          cat: 'PKI',
+          catLabel: 'CA Lifecycle',
+          grade: 'CONFIRMED',
+          title: 'Google Trust Services Shortens P-256 Intermediate Cert Lifetimes to 60 Days',
+          body: 'Before December 12, 2026, Google Trust Services cuts default and maximum validity for ECDSA certs issued by its NIST P-256 intermediates from 90 days to 60 days and rejects ACME orders requesting longer lifetimes ahead of revoking P-256 intermediates on or before March 15, 2027.',
+          links: [{ text: 'Google Trust Services Update', url: 'https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime' }]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -1689,6 +1755,18 @@
           title: 'NSA CNSA 2.0 Mandatory Acquisition Threshold Begins',
           body: 'New National Security Systems acquisitions must support CNSA 2.0 quantum-resistant algorithms (ML-KEM-1024, ML-DSA-87) starting January 1, 2027.',
           links: [{ text: 'NSA Dec 2 Advisory Context', url: 'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities' }]
+        },
+        {
+          date: '2027-01-15',
+          cat: 'DEADLINE',
+          catLabel: '2027 Cutoff',
+          grade: 'CONFIRMED',
+          title: 'Apple Bans P-256 CA Signing of Subscriber Certs; Cloudflare Completes 100M+ Edge Reissue',
+          body: 'At 00:00 UTC on January 15, 2027, Apple Root Program Policy v2.1 prohibits CA Owners from signing subscriber certs or precertificates with ECDSA P-256 keys; Cloudflare targets the same date to finish reissuing all managed edge certificates onto P-384.',
+          links: [
+            { text: 'Apple Root Program Policy v2.1', url: 'https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62' },
+            { text: 'Cloudflare Blog (Dec 11)', url: 'https://blog.cloudflare.com/pq-your-domain/' }
+          ]
         },
         {
           date: '2027-02-23',
@@ -1704,7 +1782,7 @@
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
           grade: 'CONFIRMED',
-          title: 'Chrome 164+, Edge & WebView2 Distrust All ECDSA P-256 CA Chains',
+          title: 'Chrome 164+, Edge/WebView2, Apple & Firefox Distrust All ECDSA P-256 CA Chains',
           body: 'Full-page browser security warnings take effect at 00:00 UTC on any site whose TLS certificate chains through an ECDSA P-256 root or intermediate CA.',
           links: [{ text: 'Google Chrome Security Blog', url: 'https://blog.google/security/keeping-https-connections-safe-in-chrome/' }]
         }
@@ -1887,6 +1965,20 @@
           evidence: 'Let\'s Encrypt ECDSA roots (ISRG Root X2) and intermediates (E5–E9, YE1–YE3) already use 384-bit (P-384) keys, and its RSA chains use 2048/4096-bit keys — neither is distrusted on March 15.',
           sourceText: 'Let\'s Encrypt (Dec 3)',
           sourceUrl: 'https://letsencrypt.org/2026/12/03/crypto-algorithms'
+        },
+        {
+          claim: 'Android apps and mobile backends are unaffected by Chrome\'s March 15, 2027 ECDSA P-256 CA distrust.',
+          grade: 'FALSE',
+          evidence: 'On December 10, 2026, Google announced Android is working to follow similar timelines to Chrome\'s March 15, 2027 P-256 CA cutoff, urging developers to drop root/intermediate certificate pinning, move off P-256 CA chains, and adopt X25519MLKEM768.',
+          sourceText: 'Google Android Security Blog (Dec 10)',
+          sourceUrl: 'https://blog.google/security/post-quantum-security-on-android/'
+        },
+        {
+          claim: 'Only Chrome and Edge are enforcing the March 15, 2027 ECDSA P-256 CA distrust, while Apple and Firefox have no hard cutoff.',
+          grade: 'FALSE',
+          evidence: 'On December 10, 2026, Apple published Root Program Policy v2.1 (banning P-256 CA signing of subscriber certs on Jan 15, 2027 and blocking all P-256 CA certs across every trust purpose on March 15, 2027) and Mozilla announced Firefox will distrust P-256 CA chains on March 15, 2027.',
+          sourceText: 'Apple Policy v2.1 (Dec 10)',
+          sourceUrl: 'https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62'
         },
         {
           claim: 'Hybrid X25519MLKEM768 remains secure against passive traffic decryption even if classical X25519 is weakened.',
@@ -2384,7 +2476,7 @@
 
       document.getElementById('btn-copy-brief').addEventListener('click', function () {
         var brief =
-          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 8, 2026): ' +
+          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 12, 2026): ' +
           'Anthropic (Oct) and OpenAI (Nov) independently found classical mathematical weaknesses in deployed internet cryptography (reported by NYT as Elliptic Curve Cryptography; NIST ML-KEM/ML-DSA unaffected, no public break). ' +
           'On Dec 8, Anthropic banned cryptanalysis across Claude Opus 5.5, Fable 5.2, and Mythos 5.2 even for Cyber Verification researchers. ' +
           'Hard deadlines: Windows drops ECDSA P-256 roots Feb 23, 2027; Chrome 164+, Edge, and WebView2 warn on any P-256 CA chain Mar 15, 2027. Enable TLS 1.3 X25519MLKEM768 and move off P-256 CA chains now.';
