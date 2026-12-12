@@ -2,6 +2,17 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.0] - 2026-12-12
+### Added
+- Live Q1 2027 countdown strip (`Jan 15`, `Feb 23`, `Mar 15`) and compact 1-sentence hero hook above KPIs on Executive Analysis.
+- Interactive hover/keyboard crosshair scrubbing, shaded 42.2 pp origin-lag band, and live monthly readout on the promoted Post-Quantum TLS Adoption chart.
+- Dual-Coding grayscale-safe SVG schematics and TL;DR-first progressive disclosures on Pillars A–D (auto-expanded on print).
+- Visual vertical timeline spine, sticky era jump pills, and 1-tap Domain/Grade filter pills with live counts on Master Chronology.
+- Interactive 4-node horizontal Crisis Severity Track, 2-column Impact Stat Rails, and visual Risk-Meter bars on Leak Crisis Timeline.
+- Clickable stacked Verdict Ratio Bar and 1-tap Debunked Rumors filter on Claims & Sources Ledger.
+- Interactive 10-second "Am I Exposed?" Stack Triage widget with live command highlighting and Days-Left badges on 2027 Readiness Playbook.
+- Ambient `2px` top scroll-progress bar respecting `prefers-reduced-motion`.
+
 ## [v1.2.1] - 2026-12-12
 
 ### Added
