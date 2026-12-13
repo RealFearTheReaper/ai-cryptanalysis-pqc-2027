@@ -2,6 +2,12 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.1] - 2026-12-13
+### Added
+- Logged NY Public Service Commission utility order (Dec 12) targeting NIST PQC for critical electric, gas, and steam systems by March 15, 2027 with 60-day manual-operation contingency reporting.
+- Logged Delving Bitcoin technical analysis (Dec 12) by libsecp256k1 maintainer Tim Ruffing urging urgent migration off `secp256k1` and detailing one-time precomputation vs. per-key attack economics.
+- Logged 200+ academic cryptographers' open letter (Dec 12) requesting controlled frontier-model access to test and design replacement cryptosystems.
+
 ## [v1.3.0] - 2026-12-12
 ### Added
 - Live Q1 2027 countdown strip (`Jan 15`, `Feb 23`, `Mar 15`) and compact 1-sentence hero hook above KPIs on Executive Analysis.

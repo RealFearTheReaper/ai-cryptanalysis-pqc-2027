@@ -4,10 +4,11 @@
 
 - Live Interactive Briefing: https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/
 - Source Repository: https://github.com/kalgsto/ai-cryptanalysis-pqc-2027
-- Version: v1.3.0 (Last Verified: 2026-12-12)
+- Version: v1.3.1 (Last Verified: 2026-12-13)
 
 ## Verified Core Findings (CONFIRMED)
 
+- **Dec 12 Critical Infrastructure & Ecosystem Escalation**: NY Public Service Commission Chair Rory M. Christian ordered major electric, gas, and steam utilities to target NIST PQC for critical systems by March 15, 2027 and submit 60-day manual-operation contingency plans; `libsecp256k1` maintainer Tim Ruffing urged urgent Bitcoin migration off `secp256k1` on Delving Bitcoin; and over 200 academic cryptographers signed an open letter challenging Anthropic and OpenAI cryptanalysis research blocks.
 - **Classical Mathematical Weaknesses Discovered by Unreleased AI Models**: On December 5, 2026, Anthropic and OpenAI jointly confirmed that researchers testing unreleased models independently found mathematical weaknesses that have always existed in some deployed internet cryptography. Mozilla (December 3) described this as a substantial advance in classical cryptanalysis (no quantum computer required).
 - **No Immediate Public Break & NIST PQC Standards Safe**: Neither federal agencies (ONCD/NSA/CISA, December 2) nor the AI labs assess an immediate, widespread threat. NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) are unaffected. Anthropic's separate November 30 module-lattice quantum papers require "galactic" resources (> 2^1000 quantum operations) and do not threaten ML-KEM or ML-DSA (confirmed by UK NCSC on Dec 1 and NIST on Dec 3).
 - **December 8 Afternoon Lab Divergence**: On December 8, Anthropic updated its Usage Policy and activated live "cryptanalysis" safeguards on Claude Opus 5.5, Fable 5.2, and Mythos 5.2 prohibiting attacks on widely used classical or post-quantum cryptography across all customers — including vetted researchers in its Cyber Verification Program. The same day, OpenAI detailed its Daybreak + Codex binary triage of the Windows .NET NemesIIS vulnerability and expanded Daybreak access for vetted defenders.
