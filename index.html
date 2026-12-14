@@ -1829,7 +1829,7 @@
           </span>
           <div>
             <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
-            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 13, 2026 (10:05 EST) · v1.3.1</div>
+            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 14, 2026 (10:25 EST) · v1.3.2</div>
           </div>
         </div>
 
@@ -1895,7 +1895,7 @@
       <div class="hero-block" aria-labelledby="hero-heading">
         <div class="meta-row">
           <span class="badge badge-ok" tabindex="0" data-tip="Every claim in this dossier is linked directly to official vendor, agency, or repository documents; unnamed-source reports are labeled UNVERIFIED.">✓ Primary-Source Grounded</span>
-          <span>Scope: Nov 15 – Dec 13, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+          <span>Scope: Nov 15 – Dec 14, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
         </div>
         <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
         <p class="hero-hook">
@@ -1972,10 +1972,16 @@
       <!-- Scannable Breaking Updates Feed -->
       <aside class="callout" aria-labelledby="dec8-update-heading">
         <h2 id="dec8-update-heading" class="callout-title">
-          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 13, 2026.">✓ Latest Verified Shifts · Dec 8–13</span>
+          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 14, 2026.">✓ Latest Verified Shifts · Dec 8–14</span>
           <span>Universal March 15 Browser Convergence, Cloudflare 100M+ Reissue &amp; Lab Safeguard Split</span>
         </h2>
         <ul class="digest-list">
+          <li class="digest-item">
+            <span class="digest-date">Dec 14 · Finance &amp; BTC</span>
+            <div class="digest-body">
+              <strong>Circle March 31, 2027 PQC Target &amp; $30B Bitcoin Migration:</strong> <a href="https://www.circle.com/blog/circles-post-quantum-readiness-targets" target="_blank" rel="noopener noreferrer">Circle set a March 31, 2027 target</a> to harden core minting, admin, and custody keys across USDC/EURC/Arc (live on-chain <code>SLH-DSA-SHA2-128s</code>, planned <code>ML-DSA-65</code>, plus an open <strong>PQ Key Registry</strong> launching this week), while <a href="https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/" target="_blank" rel="noopener noreferrer">Chainalysis tracked $30B+ in BTC</a> exiting exposed addresses (35.9% → 33%) and Blockstream CEO Adam Back backed pairing hash-based <strong>SHRINCS</strong> with <strong>P-521</strong>.
+            </div>
+          </li>
           <li class="digest-item">
             <span class="digest-date">Dec 12 · Grid &amp; BTC</span>
             <div class="digest-body">
@@ -2237,7 +2243,7 @@
         </div>
         <div class="prose">
           <p>
-            As of <span id="crisis-asof-date">December 13, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
+            As of <span id="crisis-asof-date">December 14, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
           </p>
         </div>
       </div>
@@ -2535,7 +2541,7 @@
       'use strict';
 
       /* === BRIEFING_DATA_START === */
-      var BRIEFING_META = { version: '1.2.1', lastUpdated: '2026-12-12 11:05 EST', lastCheckedDate: '2026-12-12' };
+      var BRIEFING_META = { version: '1.3.2', lastUpdated: '2026-12-14 10:25 EST', lastCheckedDate: '2026-12-14' };
       var PQC_RADAR_SERIES = [
         { label: 'Jan 26', visitor: 59.4, origin: 9.5 },
         { label: 'Feb 26', visitor: 64.3, origin: 9.9 },
@@ -2810,6 +2816,27 @@
           links: [{ text: 'Business Insider Report (Dec 12)', url: 'https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12' }]
         },
         {
+          date: '2026-12-13',
+          cat: 'PKI',
+          catLabel: 'Bitcoin Migration',
+          grade: 'CONFIRMED',
+          title: 'Over $30B Exits Quantum-Vulnerable Bitcoin Addresses; Adam Back Backs SHRINCS + P-521',
+          body: 'Chainalysis documented over $30 billion in BTC leaving quantum-vulnerable addresses across 610,000+ transactions in the week after the Dec 2 NSA advisory, lowering exposed supply from 35.9% to 33% (with ~$1B in 10+ year dormant coins moving, only 3% to exchanges). On Dec 13, Blockstream CEO Adam Back backed pairing hash-based SHRINCS signatures (draft BIP submitted Dec 10) with P-521, as nine Bitcoin developers target late January 2027 for initial upgrade proposals.',
+          links: [
+            { text: 'Chainalysis Report (Dec 11)', url: 'https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/' },
+            { text: 'Crypto.news Coverage (Dec 13)', url: 'https://crypto.news/adam-back-bitcoin-shrincs-p521-ai-quantum-security/' }
+          ]
+        },
+        {
+          date: '2026-12-14',
+          cat: 'PKI',
+          catLabel: 'Digital Finance',
+          grade: 'CONFIRMED',
+          title: 'Circle Sets March 31, 2027 Post-Quantum Key Target & Open PQ Key Registry',
+          body: 'Circle Chief Product & Technology Officer Nikhil Chandhok announced a March 31, 2027 target to harden Circle\'s most sensitive administration, minting, and custody keys across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC, and USYC, urging ecosystem-wide readiness by the same date. Arc mainnet already verifies NIST SLH-DSA-SHA2-128s (FIPS 205) on-chain, plans ML-DSA-65 (FIPS 204), EIP-8141, and EIP-8151 support, and Circle is launching an open PQ Key Registry later this week for pre-recorded wallet recovery proofs.',
+          links: [{ text: 'Circle Blog (Dec 14)', url: 'https://www.circle.com/blog/circles-post-quantum-readiness-targets' }]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -3048,6 +3075,13 @@
           evidence: 'Under IETF RFC 10024 key derivation, an attacker must break BOTH X25519 AND ML-KEM-768 to recover the session secret; NSA PP-26-4956 explicitly endorses RFC 10024 hybrids.',
           sourceText: 'Schneier / RFC 10024 Review',
           sourceUrl: 'https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html'
+        },
+        {
+          claim: 'Circle set a March 31, 2027 target to harden core USDC/EURC/Arc keys and already verifies NIST SLH-DSA-SHA2-128s on Arc mainnet.',
+          grade: 'CONFIRMED',
+          evidence: 'On December 14, 2026, Circle CPTO Nikhil Chandhok published Circle\'s Post-Quantum Readiness Targets, setting March 31, 2027 for high-value administration, minting, and custody keys, confirming live Arc mainnet SLH-DSA-SHA2-128s (FIPS 205) verification with planned ML-DSA-65 (FIPS 204) support, and announcing an open PQ Key Registry launching the same week.',
+          sourceText: 'Circle Blog (Dec 14)',
+          sourceUrl: 'https://www.circle.com/blog/circles-post-quantum-readiness-targets'
         }
       ];
 
@@ -3868,7 +3902,7 @@
 
       document.getElementById('btn-copy-brief').addEventListener('click', function () {
         var brief =
-          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 13, 2026): ' +
+          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 14, 2026): ' +
           'Anthropic (Oct) and OpenAI (Nov) independently found classical mathematical weaknesses in deployed internet cryptography (reported by NYT as Elliptic Curve Cryptography; NIST ML-KEM/ML-DSA unaffected, no public break). ' +
           'On Dec 8, Anthropic banned cryptanalysis across Claude Opus 5.5, Fable 5.2, and Mythos 5.2 even for Cyber Verification researchers. ' +
           'Hard Q1 2027 cutoffs: Jan 15 Apple bans P-256 CA subscriber signing & Cloudflare finishes reissuing 100M+ edge certs to P-384; Feb 23 Windows drops P-256 roots; Mar 15 Chrome 164+, Edge/WebView2, Apple, and Firefox distrust all P-256 CA chains.';

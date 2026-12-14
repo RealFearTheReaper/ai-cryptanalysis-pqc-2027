@@ -2,6 +2,14 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.2] - 2026-12-14
+### Added
+- Logged Circle's Post-Quantum Readiness Targets (Dec 14): March 31, 2027 target to harden core administration, minting, and custody keys across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC, and USYC; Arc mainnet on-chain NIST `SLH-DSA-SHA2-128s` (`FIPS 205`) verification with planned `ML-DSA-65` (`FIPS 204`), `EIP-8141`, and `EIP-8151` support; and an open PQ Key Registry launching later this week for pre-recorded wallet recovery proofs.
+- Logged Chainalysis Bitcoin on-chain migration telemetry (Dec 11) and Dec 13 Bitcoin SHRINCS + P-521 momentum: over $30 billion in BTC left quantum-vulnerable addresses across 610,000+ transactions (reducing exposed supply from 35.9% to 33%), while Blockstream CEO Adam Back backed pairing hash-based SHRINCS signatures with P-521 ahead of a late-January 2027 developer proposal target.
+
+### Fixed
+- Synchronized `BRIEFING_META` (`v1.3.2`, `2026-12-14 10:25 EST`) with visible dossier headers and preserved Wave 3's Two-Layer Plain-English `README.md`.
+
 ## [v1.3.1] - 2026-12-13
 ### Added
 - Logged NY Public Service Commission utility order (Dec 12) targeting NIST PQC for critical electric, gas, and steam systems by March 15, 2027 with 60-day manual-operation contingency reporting.
