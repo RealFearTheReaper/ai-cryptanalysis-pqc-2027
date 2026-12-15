@@ -2,6 +2,11 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.3] - 2026-12-15
+### Added
+- Logged Sectigo's ECC P-256 CA cutover (Dec 14): switched new certificates, renewals, and reissues of affected public ECC TLS and S/MIME certs to new P-384 issuing CAs ahead of the Dec 15 90-day renewal trap, and targeted February 2027 for Merkle Tree Certificates (subject to Chrome approval) alongside an active private ML-DSA PKI pilot.
+- Logged Cloudflare's post-quantum TLS client detection launch (Dec 15): exposed `request.cf.tlsClientKeyExchangeGroup` in Workers, `cf.tls_client_key_exchange_group` in Rules, and `ClientTLSKeyExchangeGroup` in Logpush (`X25519MLKEM768` vs. classical `X25519`/`P-256`) for per-path enforcement and browser upgrade notices.
+
 ## [v1.3.2] - 2026-12-14
 ### Added
 - Logged Circle's Post-Quantum Readiness Targets (Dec 14): March 31, 2027 target to harden core administration, minting, and custody keys across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC, and USYC; Arc mainnet on-chain NIST `SLH-DSA-SHA2-128s` (`FIPS 205`) verification with planned `ML-DSA-65` (`FIPS 204`), `EIP-8141`, and `EIP-8151` support; and an open PQ Key Registry launching later this week for pre-recorded wallet recovery proofs.

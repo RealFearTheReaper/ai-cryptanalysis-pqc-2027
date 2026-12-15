@@ -4,10 +4,11 @@
 
 - Live Interactive Briefing: https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/
 - Source Repository: https://github.com/kalgsto/ai-cryptanalysis-pqc-2027
-- Version: v1.3.2 (Last Verified: 2026-12-14)
+- Version: v1.3.3 (Last Verified: 2026-12-15)
 
 ## Verified Core Findings (CONFIRMED)
 
+- **Dec 14–15 CA Cutover & Per-Path PQ Detection**: Ahead of the December 15 90-day renewal overlap trap, Sectigo transitioned affected public ECC TLS and S/MIME issuance (new certs, renewals, and reissues) to new **P-384 issuing CAs** on December 14 and targeted **February 2027** for Merkle Tree Certificates (subject to Chrome approval). On December 15, Cloudflare exposed negotiated TLS key exchange groups (`X25519MLKEM768` vs. classical `X25519`/`P-256`) across Workers (`request.cf.tlsClientKeyExchangeGroup`), Rules (`cf.tls_client_key_exchange_group`), and Logpush (`ClientTLSKeyExchangeGroup`).
 - **Dec 14 Digital Finance & Bitcoin PQC Acceleration**: Circle CPTO Nikhil Chandhok set a **March 31, 2027** target to harden high-value administration, minting, and custody keys across USDC, EURC, Arc, CCTP, Gateway, Circle Mint, cirBTC, and USYC, confirmed live on-chain NIST `SLH-DSA-SHA2-128s` (`FIPS 205`) verification on Arc mainnet (with planned `ML-DSA-65`, `EIP-8141`, and `EIP-8151` support), and announced an open **PQ Key Registry** launching this week. Separately, Chainalysis tracked over $30 billion in BTC exiting quantum-vulnerable addresses across 610,000+ transactions (35.9% → 33%), and Blockstream CEO Adam Back backed pairing hash-based **SHRINCS** signatures with **P-521** on December 13.
 - **Dec 12 Critical Infrastructure & Ecosystem Escalation**: NY Public Service Commission Chair Rory M. Christian ordered major electric, gas, and steam utilities to target NIST PQC for critical systems by March 15, 2027 and submit 60-day manual-operation contingency plans; `libsecp256k1` maintainer Tim Ruffing urged urgent Bitcoin migration off `secp256k1` on Delving Bitcoin; and over 200 academic cryptographers signed an open letter challenging Anthropic and OpenAI cryptanalysis research blocks.
 - **Classical Mathematical Weaknesses Discovered by Unreleased AI Models**: On December 5, 2026, Anthropic and OpenAI jointly confirmed that researchers testing unreleased models independently found mathematical weaknesses that have always existed in some deployed internet cryptography. Mozilla (December 3) described this as a substantial advance in classical cryptanalysis (no quantum computer required).
@@ -55,3 +56,5 @@
 - Nanosek 157-Claim Primary-Source Fact Check (Dec 7, 2026): https://www.nanosek.com/blog/post-quantum-encryption-fact-check-2026
 - Circle Post-Quantum Readiness Targets (Dec 14, 2026): https://www.circle.com/blog/circles-post-quantum-readiness-targets
 - Chainalysis Quantum-Vulnerable Bitcoin Migration (Dec 11, 2026): https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/
+- Sectigo ECC P-256 Issuing CA Deprecation (Dec 14, 2026): https://www.sectigo.com/resource-library/december-14-update-deprecation-of-ecc-p-256-issuing-cas
+- Cloudflare Workers Post-Quantum TLS Detection (Dec 15, 2026): https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/
