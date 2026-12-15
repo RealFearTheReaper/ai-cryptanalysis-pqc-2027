@@ -2,8 +2,8 @@
 
 > Primary-source technical dossier separating confirmed December 2026 frontier AI cryptographic disclosures from unverified rumors, modeling 72-hour / 30-day / 12-month public-leak scenarios, and tracking fixed Q1 2027 ECDSA P-256 Certificate Authority distrust deadlines. Updated daily.
 
-- Live Interactive Briefing: https://kalgsto.github.io/ai-cryptanalysis-pqc-2027/
-- Source Repository: https://github.com/kalgsto/ai-cryptanalysis-pqc-2027
+- Live Interactive Briefing: https://realfearthereaper.github.io/ai-cryptanalysis-pqc-2027/
+- Source Repository: https://github.com/RealFearTheReaper/ai-cryptanalysis-pqc-2027
 - Version: v1.3.3 (Last Verified: 2026-12-15)
 
 ## Verified Core Findings (CONFIRMED)
