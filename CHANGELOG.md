@@ -2,6 +2,13 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.4] - 2026-12-16
+### Added
+- Logged Mozilla's Post-Quantum Transition Policy Agenda (Dec 16): disclosed that 52% of Firefox-initiated secure connections now use post-quantum key exchange and urged governments to enforce public-sector PQC deadlines, reject encryption backdoors, establish coordinated disclosure for AI cryptanalysis, and protect independent researcher access.
+- Logged Cloudflare's 2026 Radar Year in Review (Dec 16): confirmed 73% of HTTPS connections to Cloudflare are now protected by post-quantum encryption (up from ~60% at the start of 2026).
+- Logged Let's Encrypt's ACME post-quantum rollout (Dec 14–15): enabled `ML-DSA-44` ACME account keys in production and enabled hybrid `mlkem768x25519` TLS key exchange on its staging API (targeting early January 2027 for production).
+- Logged Bitcoin `bitcoin/bips` formal assignment of BIP 363 (Dec 15, PR #2407) to SHRINCS (Shrunken SPHINCS), a SHA-256 hash-based semi-stateful post-quantum signature scheme (unmerged draft; cryptography spec only, no consensus/activation timeline).
+
 ## [v1.3.3] - 2026-12-15
 ### Added
 - Logged Sectigo's ECC P-256 CA cutover (Dec 14): switched new certificates, renewals, and reissues of affected public ECC TLS and S/MIME certs to new P-384 issuing CAs ahead of the Dec 15 90-day renewal trap, and targeted February 2027 for Merkle Tree Certificates (subject to Chrome approval) alongside an active private ML-DSA PKI pilot.

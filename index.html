@@ -1829,7 +1829,7 @@
           </span>
           <div>
             <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
-            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 15, 2026 (10:25 EST) · v1.3.3</div>
+            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 16, 2026 (10:05 EST) · v1.3.4</div>
           </div>
         </div>
 
@@ -1895,7 +1895,7 @@
       <div class="hero-block" aria-labelledby="hero-heading">
         <div class="meta-row">
           <span class="badge badge-ok" tabindex="0" data-tip="Every claim in this dossier is linked directly to official vendor, agency, or repository documents; unnamed-source reports are labeled UNVERIFIED.">✓ Primary-Source Grounded</span>
-          <span>Scope: Nov 15 – Dec 15, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+          <span>Scope: Nov 15 – Dec 16, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
         </div>
         <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
         <p class="hero-hook">
@@ -1972,10 +1972,16 @@
       <!-- Scannable Breaking Updates Feed -->
       <aside class="callout" aria-labelledby="dec8-update-heading">
         <h2 id="dec8-update-heading" class="callout-title">
-          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 15, 2026.">✓ Latest Verified Shifts · Dec 8–15</span>
+          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 16, 2026.">✓ Latest Verified Shifts · Dec 8–16</span>
           <span>Universal March 15 Browser Convergence, Cloudflare 100M+ Reissue &amp; Lab Safeguard Split</span>
         </h2>
         <ul class="digest-list">
+          <li class="digest-item">
+            <span class="digest-date">Dec 15–16 · PKI, Policy &amp; BTC</span>
+            <div class="digest-body">
+              <strong>Mozilla 52% Firefox PQ &amp; Policy Agenda, Cloudflare 73% Radar, Let's Encrypt Production <code>ML-DSA-44</code> &amp; Bitcoin BIP 363:</strong> <a href="https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/" target="_blank" rel="noopener noreferrer">Mozilla disclosed 52% of Firefox secure connections</a> now use post-quantum key exchange and urged governments to protect independent cryptanalysis research; <a href="https://blog.cloudflare.com/radar-2026-year-in-review/" target="_blank" rel="noopener noreferrer">Cloudflare's 2026 Radar Year in Review</a> hit <strong>73%</strong> post-quantum HTTPS; <a href="https://community.letsencrypt.org/t/ml-dsa-acme-account-keys/254613" target="_blank" rel="noopener noreferrer">Let's Encrypt enabled production <code>ML-DSA-44</code> ACME account keys</a> and <a href="https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706" target="_blank" rel="noopener noreferrer">staging <code>mlkem768x25519</code> API TLS</a>; and <a href="https://github.com/bitcoin/bips/pull/2407" target="_blank" rel="noopener noreferrer">Bitcoin assigned BIP 363</a> to the draft <strong>SHRINCS</strong> hash-based signature spec.
+            </div>
+          </li>
           <li class="digest-item">
             <span class="digest-date">Dec 15 · CA &amp; CDN</span>
             <div class="digest-body">
@@ -2249,7 +2255,7 @@
         </div>
         <div class="prose">
           <p>
-            As of <span id="crisis-asof-date">December 15, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
+            As of <span id="crisis-asof-date">December 16, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
           </p>
         </div>
       </div>
@@ -2547,7 +2553,7 @@
       'use strict';
 
       /* === BRIEFING_DATA_START === */
-      var BRIEFING_META = { version: '1.3.3', lastUpdated: '2026-12-15 10:25 EST', lastCheckedDate: '2026-12-15' };
+      var BRIEFING_META = { version: '1.3.4', lastUpdated: '2026-12-16 10:05 EST', lastCheckedDate: '2026-12-16' };
       var PQC_RADAR_SERIES = [
         { label: 'Jan 26', visitor: 59.4, origin: 9.5 },
         { label: 'Feb 26', visitor: 64.3, origin: 9.9 },
@@ -2861,6 +2867,39 @@
           links: [{ text: 'Cloudflare Changelog (Dec 15)', url: 'https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/' }]
         },
         {
+          date: '2026-12-14',
+          cat: 'PKI',
+          catLabel: 'ACME PQC',
+          grade: 'CONFIRMED',
+          title: 'Let\'s Encrypt Enables Production ML-DSA-44 ACME Account Keys & Staging Hybrid TLS API',
+          body: 'Let\'s Encrypt enabled NIST ML-DSA-44 post-quantum ACME account keys in production (Dec 14, 18:55 UTC) and activated hybrid mlkem768x25519 key exchange on its staging API (Dec 14, 22:03 UTC), targeting early January 2027 for production API rollout.',
+          links: [
+            { text: 'ML-DSA-44 Announcement', url: 'https://community.letsencrypt.org/t/ml-dsa-acme-account-keys/254613' },
+            { text: 'Hybrid TLS API Announcement', url: 'https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706' }
+          ]
+        },
+        {
+          date: '2026-12-15',
+          cat: 'BTC',
+          catLabel: 'Bitcoin BIP',
+          grade: 'CONFIRMED',
+          title: 'Bitcoin Assigns BIP 363 to SHRINCS Hash-Based Post-Quantum Signature Scheme',
+          body: 'The bitcoin/bips repository assigned formal BIP number 363 to PR #2407 ("SHRINCS: a hash-based semi-stateful signature scheme" by conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick, and remix7531). The unmerged draft specifies SHA-256-based cryptographic signatures only; consensus integration and activation remain separate future proposals.',
+          links: [{ text: 'bitcoin/bips PR #2407', url: 'https://github.com/bitcoin/bips/pull/2407' }]
+        },
+        {
+          date: '2026-12-16',
+          cat: 'GOV',
+          catLabel: 'Policy & Telemetry',
+          grade: 'CONFIRMED',
+          title: 'Mozilla Post-Quantum Policy Agenda (52% Firefox PQ) & Cloudflare 2026 Radar Hits 73% PQ HTTPS',
+          body: 'Mozilla published a four-pillar post-quantum policy agenda disclosing that 52% of Firefox-initiated secure connections now use post-quantum key exchange, urging governments to enforce public-sector PQC deadlines, reject encryption backdoors, establish coordinated disclosure, and protect independent cryptanalysis research. The same day, Cloudflare\'s 2026 Radar Year in Review reported 73% of HTTPS connections to Cloudflare are now post-quantum protected (up from ~60% at the start of 2026).',
+          links: [
+            { text: 'Mozilla Blog (Dec 16)', url: 'https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/' },
+            { text: 'Cloudflare 2026 Radar (Dec 16)', url: 'https://blog.cloudflare.com/radar-2026-year-in-review/' }
+          ]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -3113,6 +3152,20 @@
           evidence: 'Sectigo confirmed on Dec 14 that new certificates, renewals, and reissues of affected public ECC TLS/S/MIME certs now issue from P-384 CAs (with Feb 2027 MTCs targeted); on Dec 15, Cloudflare shipped request.cf.tlsClientKeyExchangeGroup in Workers, cf.tls_client_key_exchange_group in Rules, and ClientTLSKeyExchangeGroup in Logpush.',
           sourceText: 'Sectigo (Dec 14) & Cloudflare (Dec 15)',
           sourceUrl: 'https://developers.cloudflare.com/changelog/post/2026-12-15-tls-client-key-exchange-group/'
+        },
+        {
+          claim: 'Let\'s Encrypt enabled production ML-DSA-44 ACME account keys and staging mlkem768x25519 API TLS, while Bitcoin assigned BIP 363 to the draft SHRINCS signature spec.',
+          grade: 'CONFIRMED',
+          evidence: 'On Dec 14, Let\'s Encrypt confirmed ML-DSA-44 ACME account keys live in production and enabled mlkem768x25519 on its staging API (production targeted for early Jan 2027). On Dec 15, bitcoin/bips PR #2407 was assigned BIP 363 for SHRINCS (unmerged cryptography-only draft; no consensus activation timeline).',
+          sourceText: 'Let\'s Encrypt (Dec 14) & bitcoin/bips PR #2407',
+          sourceUrl: 'https://github.com/bitcoin/bips/pull/2407'
+        },
+        {
+          claim: '52% of Firefox secure connections and 73% of Cloudflare HTTPS connections now use post-quantum key exchange, and Mozilla urged governments to protect independent cryptanalysis research.',
+          grade: 'CONFIRMED',
+          evidence: 'On Dec 16, 2026, Mozilla\'s Post-Quantum Transition Policy Agenda disclosed 52% Firefox PQ key-exchange adoption and backed researcher access alongside anti-backdoor protections, while Cloudflare\'s 2026 Radar Year in Review reported 73% post-quantum HTTPS share (up from ~60% at the start of 2026).',
+          sourceText: 'Mozilla Blog & Cloudflare 2026 Radar (Dec 16)',
+          sourceUrl: 'https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/'
         }
       ];
 
@@ -3933,7 +3986,7 @@
 
       document.getElementById('btn-copy-brief').addEventListener('click', function () {
         var brief =
-          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 15, 2026): ' +
+          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 16, 2026): ' +
           'Anthropic (Oct) and OpenAI (Nov) independently found classical mathematical weaknesses in deployed internet cryptography (reported by NYT as Elliptic Curve Cryptography; NIST ML-KEM/ML-DSA unaffected, no public break). ' +
           'On Dec 8, Anthropic banned cryptanalysis across Claude Opus 5.5, Fable 5.2, and Mythos 5.2 even for Cyber Verification researchers. ' +
           'Hard Q1 2027 cutoffs: Jan 15 Apple bans P-256 CA subscriber signing & Cloudflare finishes reissuing 100M+ edge certs to P-384; Feb 23 Windows drops P-256 roots; Mar 15 Chrome 164+, Edge/WebView2, Apple, and Firefox distrust all P-256 CA chains.';
