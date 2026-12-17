@@ -1829,7 +1829,7 @@
           </span>
           <div>
             <div class="brand-title">AI Cryptanalysis &amp; The 2027 PQC Sprint</div>
-            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 16, 2026 (10:05 EST) · v1.3.4</div>
+            <div class="brand-sub tabular">Primary-Source Technical Dossier · Updated Dec 17, 2026 (10:10 EST) · v1.3.5</div>
           </div>
         </div>
 
@@ -1895,7 +1895,7 @@
       <div class="hero-block" aria-labelledby="hero-heading">
         <div class="meta-row">
           <span class="badge badge-ok" tabindex="0" data-tip="Every claim in this dossier is linked directly to official vendor, agency, or repository documents; unnamed-source reports are labeled UNVERIFIED.">✓ Primary-Source Grounded</span>
-          <span>Scope: Nov 15 – Dec 16, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
+          <span>Scope: Nov 15 – Dec 17, 2026 Disclosures &amp; Q1 2027 PKI Cutoffs</span>
         </div>
         <h1 id="hero-heading" class="hero-title">What Frontier AI Actually Found in Internet Cryptography — and What Changes Before March 15, 2027</h1>
         <p class="hero-hook">
@@ -1972,10 +1972,16 @@
       <!-- Scannable Breaking Updates Feed -->
       <aside class="callout" aria-labelledby="dec8-update-heading">
         <h2 id="dec8-update-heading" class="callout-title">
-          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 16, 2026.">✓ Latest Verified Shifts · Dec 8–16</span>
+          <span class="badge badge-ok" tabindex="0" data-tip="Verified primary-source updates logged between December 8 and December 17, 2026.">✓ Latest Verified Shifts · Dec 8–17</span>
           <span>Universal March 15 Browser Convergence, Cloudflare 100M+ Reissue &amp; Lab Safeguard Split</span>
         </h2>
         <ul class="digest-list">
+          <li class="digest-item">
+            <span class="digest-date">Dec 16–17 · AI, NCSC &amp; CT</span>
+            <div class="digest-body">
+              <strong>Impractical AI ECDLP Preprint, UK NCSC 2027 Roadmap, Chrome CT ML-DSA Block &amp; Ethereum PQ Testnet:</strong> <a href="https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html" target="_blank" rel="noopener noreferrer">Kaiyi Zhang's Codex-assisted L[1/2] ECDLP preprint</a> went public with zero human end-to-end verification and impractical 256-bit cost (~2<sup>151</sup> vs. Pollard's rho 2<sup>128</sup>; link to private lab findings <strong>UNVERIFIED</strong>); <a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">UK NCSC published a 4-part PQC roadmap</a> (early-2027 "no regret" TLS 1.3 guidance, Feb 2027 IPsec/PKI/TLS updates); <a href="https://groups.google.com/a/chromium.org/g/ct-policy/c/mfIHqsrqgV8" target="_blank" rel="noopener noreferrer">Chrome CT logs now reject X.509 ML-DSA/composite chains</a> (effective Dec 15, locking public web PQC onto MTCs); and Ethereum launched its first joint PQ testnet while urging Tornado Cash BN254 withdrawals within days.
+            </div>
+          </li>
           <li class="digest-item">
             <span class="digest-date">Dec 15–16 · PKI, Policy &amp; BTC</span>
             <div class="digest-body">
@@ -2255,7 +2261,7 @@
         </div>
         <div class="prose">
           <p>
-            As of <span id="crisis-asof-date">December 16, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
+            As of <span id="crisis-asof-date">December 17, 2026</span>, <strong>no public exploit exists</strong>. The phases below model operational fallout under a specific conditional trigger: public publication or open-weight AI replication of a classical algorithm capable of forging or recovering 256-bit elliptic-curve keys within commercial GPU/cloud budgets (e.g., <code>$50K–$5M</code> per key) prior to full ecosystem PQC migration.
           </p>
         </div>
       </div>
@@ -2553,7 +2559,7 @@
       'use strict';
 
       /* === BRIEFING_DATA_START === */
-      var BRIEFING_META = { version: '1.3.4', lastUpdated: '2026-12-16 10:05 EST', lastCheckedDate: '2026-12-16' };
+      var BRIEFING_META = { version: '1.3.5', lastUpdated: '2026-12-17 10:10 EST', lastCheckedDate: '2026-12-17' };
       var PQC_RADAR_SERIES = [
         { label: 'Jan 26', visitor: 59.4, origin: 9.5 },
         { label: 'Feb 26', visitor: 64.3, origin: 9.9 },
@@ -2900,6 +2906,36 @@
           ]
         },
         {
+          date: '2026-12-15',
+          cat: 'PKI',
+          catLabel: 'Chrome CT Policy',
+          grade: 'CONFIRMED',
+          title: 'Chrome-Recognized CT Logs Begin Rejecting X.509 ML-DSA & Composite Certificates',
+          body: 'Under Chrome\'s November 17 Certificate Transparency Log Policy update, Pending, Qualified, and Usable Chrome-recognized CT logs must reject any X.509 submission containing a public key or signature outside RSA or ECDSA (including ML-DSA, SLH-DSA, and composite keys) effective December 15, 2026—operationally locking public web post-quantum authentication onto Merkle Tree Certificates (MTCs).',
+          links: [{ text: 'Chromium CT Policy (Nov 17 / Eff. Dec 15)', url: 'https://groups.google.com/a/chromium.org/g/ct-policy/c/mfIHqsrqgV8' }]
+        },
+        {
+          date: '2026-12-16',
+          cat: 'GOV',
+          catLabel: 'UK NCSC Roadmap',
+          grade: 'CONFIRMED',
+          title: 'UK NCSC Details Four-Part 2027 Post-Quantum Migration Roadmap',
+          body: 'Responding to frontier-AI cryptanalysis disclosures, UK NCSC Principal Technical Director for Cryptography Jeremy B announced early-2027 "no regret" guidance (TLS 1.3 PQC configuration + supplier inventory), supplier-question frameworks, February 2027 updates to NCSC IPsec, PKI, and TLS technical guidance, and Cyber Assessment Framework (CAF) commentary tied to regulated CNI 2031 deadlines.',
+          links: [{ text: 'UK NCSC Blog (Dec 16)', url: 'https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography' }]
+        },
+        {
+          date: '2026-12-16',
+          cat: 'AI',
+          catLabel: 'Preprint & Crypto',
+          grade: 'CONFIRMED',
+          title: 'Codex-Assisted Classical ECDLP Preprint Goes Public (Impractical); Ethereum PQ Testnet Launches',
+          body: 'Tsinghua postdoc Kaiyi Zhang published an OpenAI Codex-assisted preprint claiming a classical L[1/2] ECDLP algorithm, noting no part has been both checked and understood by a human. Even its headline estimate (~2^151 ops on 256-bit curves; >2^2000 per Tim Ruffing) is worse than Pollard\'s rho (2^128) with zero practical threat today; any overlap with OpenAI/Anthropic\'s private Dec 5 findings is unverified. Separately, Ethereum launched its first joint PQ testnet (Hegotá Q1 2027 target) as EF researcher Justin Drake urged Tornado Cash BN254 users (>$362M remaining) to withdraw within days.',
+          links: [
+            { text: 'The Hacker News (Dec 17)', url: 'https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html' },
+            { text: 'Bitcoin Magazine (Dec 16)', url: 'https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin' }
+          ]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -3166,6 +3202,20 @@
           evidence: 'On Dec 16, 2026, Mozilla\'s Post-Quantum Transition Policy Agenda disclosed 52% Firefox PQ key-exchange adoption and backed researcher access alongside anti-backdoor protections, while Cloudflare\'s 2026 Radar Year in Review reported 73% post-quantum HTTPS share (up from ~60% at the start of 2026).',
           sourceText: 'Mozilla Blog & Cloudflare 2026 Radar (Dec 16)',
           sourceUrl: 'https://blog.mozilla.org/en/mozilla/internet-policy/post-quantum-transition-policy-agenda/'
+        },
+        {
+          claim: 'Chrome-recognized CT logs now reject X.509 ML-DSA and composite certificates (effective Dec 15), and UK NCSC announced a 4-part 2027 PQC guidance roadmap (Dec 16).',
+          grade: 'CONFIRMED',
+          evidence: 'Chrome\'s CT Log Policy (Nov 17, effective Dec 15, 2026) bars non-RSA/ECDSA keys and signatures in logged X.509 chains, routing public web PQC auth through Merkle Tree Certificates. On Dec 16, UK NCSC announced early-2027 "no regret" TLS 1.3 PQC & supplier guidance, Feb 2027 IPsec/PKI/TLS updates, and CAF commentary for 2031 CNI deadlines.',
+          sourceText: 'UK NCSC (Dec 16) & Chromium CT Policy',
+          sourceUrl: 'https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography'
+        },
+        {
+          claim: 'Kaiyi Zhang\'s Codex-assisted L[1/2] ECDLP preprint (Dec 15–16) breaks Bitcoin/Ethereum keys today or replicates OpenAI/Anthropic\'s private December 5 findings.',
+          grade: 'UNVERIFIED',
+          evidence: 'While the preprint\'s weaker existence claim passed Lean 4 checking, its sharper bound (sqrt(12)) lacks end-to-end human or formal review ("no part of the work has been both checked and understood by a human"). Even the headline 256-bit estimate (~2^151 ops; >2^2000 per Tim Ruffing) is far worse than Pollard\'s rho (2^128) with zero practical threat today, and any link to the labs\' private findings is unestablished.',
+          sourceText: 'The Hacker News (Dec 17) & Bitcoin Magazine (Dec 16)',
+          sourceUrl: 'https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html'
         }
       ];
 
@@ -3986,7 +4036,7 @@
 
       document.getElementById('btn-copy-brief').addEventListener('click', function () {
         var brief =
-          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 16, 2026): ' +
+          'AI Cryptanalysis & 2027 PQC Briefing (Updated Dec 17, 2026): ' +
           'Anthropic (Oct) and OpenAI (Nov) independently found classical mathematical weaknesses in deployed internet cryptography (reported by NYT as Elliptic Curve Cryptography; NIST ML-KEM/ML-DSA unaffected, no public break). ' +
           'On Dec 8, Anthropic banned cryptanalysis across Claude Opus 5.5, Fable 5.2, and Mythos 5.2 even for Cyber Verification researchers. ' +
           'Hard Q1 2027 cutoffs: Jan 15 Apple bans P-256 CA subscriber signing & Cloudflare finishes reissuing 100M+ edge certs to P-384; Feb 23 Windows drops P-256 roots; Mar 15 Chrome 164+, Edge/WebView2, Apple, and Firefox distrust all P-256 CA chains.';

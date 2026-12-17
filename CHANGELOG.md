@@ -2,6 +2,13 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v1.3.5] - 2026-12-17
+### Added
+- Logged Kaiyi Zhang's Codex-assisted classical ECDLP preprint ("Elliptic Curve Discrete Logarithms in L[1/2] Time", Dec 15–16): weaker existence theorem (unspecified constant) passed Lean 4 machine checking, while the sharper constant bound (sqrt(12)) awaits human review; even the headline estimate (~2^151 operations on 256-bit curves, >2^2000 per Tim Ruffing) is worse than Pollard's rho (2^128) with zero practical threat today, and any link to OpenAI/Anthropic's private Dec 5 findings remains unverified.
+- Logged UK NCSC's four-part PQC migration roadmap (Dec 16): early-2027 "no regret" TLS 1.3 PQC and supplier-inventory guidance, February 2027 IPsec/PKI/TLS technical guidance updates, and Cyber Assessment Framework (CAF) commentary tied to UK CNI 2031 deadlines.
+- Logged Chrome Certificate Transparency Log Policy enforcement (effective Dec 15): Pending, Qualified, and Usable Chrome-recognized CT logs now reject X.509 submissions containing non-RSA/ECDSA keys or signatures (including ML-DSA, SLH-DSA, and composite keys), locking public web PQC authentication onto Merkle Tree Certificates (MTCs).
+- Logged Ethereum post-quantum escalation (Dec 16–17): Ethereum launched its first joint PQ testnet (second targeted Dec 18; Hegotá Q1 2027 / PQ Ethereum H1 2027 target) while EF researcher Justin Drake urged Tornado Cash BN254 users (>$362M remaining) to withdraw within days.
+
 ## [v1.3.4] - 2026-12-16
 ### Added
 - Logged Mozilla's Post-Quantum Transition Policy Agenda (Dec 16): disclosed that 52% of Firefox-initiated secure connections now use post-quantum key exchange and urged governments to enforce public-sector PQC deadlines, reject encryption backdoors, establish coordinated disclosure for AI cryptanalysis, and protect independent researcher access.
