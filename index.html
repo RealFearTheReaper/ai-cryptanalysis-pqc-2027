@@ -315,6 +315,16 @@
       letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px;
     }
     .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-fg); animation: pulse 2s infinite; }
+    .hero-kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .hero-kicker-row .status-pill { margin-bottom: 0; }
+    .editorial-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      background: color-mix(in oklch, var(--bg-surface) 90%, transparent);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary); font-size: 0.77rem; font-weight: 750;
+      letter-spacing: 0.03em;
+    }
 
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 28px; align-items: center; }
     .hero-h1 {
@@ -907,7 +917,7 @@
         </div>
         <div>
           <div class="brand-title">The 2027 Internet Lock Swap</div>
-          <div class="brand-sub">Primary-Source Briefing · Updated Dec 17, 2026 · v2.1.1</div>
+          <div class="brand-sub">Primary-Source Briefing · Updated Dec 17, 2026 · v2.1.2</div>
         </div>
       </div>
 
@@ -939,7 +949,10 @@
   <section class="hero-wrap" aria-label="Briefing headline and live deadlines">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 17, 2026</div>
+      <div class="hero-kicker-row">
+        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 17, 2026</div>
+        <div class="editorial-tag">Independent Analysis — Sources Provided</div>
+      </div>
       <div class="hero-grid">
         <div>
           <h1 class="hero-h1 everyday-only">AI Just Found a Crack in One of the Internet's <span class="hl">Favorite Locks.</span></h1>
@@ -949,12 +962,12 @@
           <p class="hero-sub tech-only">Unreleased Anthropic and OpenAI models discovered classical weaknesses in deployed public-key math — triggering hard Q1 2027 browser bans on ECDSA P-256 CA chains, with zero public exploits today.</p>
 
           <div class="hero-chips">
-            <span class="chip everyday-only">✓ No quantum computer required</span>
-            <span class="chip everyday-only">✓ Your apps auto-update</span>
-            <span class="chip everyday-only">⏱ 90-day website lock swap</span>
-            <span class="chip tech-only">✓ Classical silicon attack surface</span>
-            <span class="chip tech-only">✓ NIST ML-KEM &amp; ML-DSA unaffected</span>
-            <span class="chip tech-only">⏱ 90-day P-256 CA migration sprint</span>
+            <span class="chip everyday-only">41 Verified Events</span>
+            <span class="chip everyday-only">24 Fact Checks</span>
+            <span class="chip everyday-only">4 Browser Deadlines</span>
+            <span class="chip tech-only">41 Primary-Source Events</span>
+            <span class="chip tech-only">24 Graded Claims</span>
+            <span class="chip tech-only">NIST ML-KEM &amp; ML-DSA Unaffected</span>
           </div>
 
           <div class="hero-cta-row">
@@ -972,7 +985,7 @@
               <div class="cd-sub everyday-only">Cloudflare finishes upgrading 100M+ websites automatically.</div>
               <div class="cd-sub tech-only">Managed edge certs rotated to P-384; Apple distrusts legacy P-256.</div>
             </div>
-            <div class="cd-clock" id="cd-jan15">--d --h --m --s</div>
+            <div class="cd-clock" id="cd-jan15">--d --h</div>
           </div>
 
           <div class="cd-card tone-amber">
@@ -983,7 +996,7 @@
               <div class="cd-sub everyday-only">Microsoft removes old 256-bit master certificates from Windows.</div>
               <div class="cd-sub tech-only">Microsoft Trusted Root Program removes ECDSA P-256 root trust.</div>
             </div>
-            <div class="cd-clock" id="cd-feb23">--d --h --m --s</div>
+            <div class="cd-clock" id="cd-feb23">--d --h</div>
           </div>
 
           <div class="cd-card tone-crimson">
@@ -994,7 +1007,7 @@
               <div class="cd-sub everyday-only">Chrome, Safari, Edge, and Firefox show warnings on un-updated sites.</div>
               <div class="cd-sub tech-only">Chrome 164+, Edge/WebView2, Apple &amp; Firefox block P-256 CA chains.</div>
             </div>
-            <div class="cd-clock" id="cd-mar15">--d --h --m --s</div>
+            <div class="cd-clock" id="cd-mar15">--d --h</div>
           </div>
         </div>
       </div>
@@ -1284,7 +1297,7 @@
   </main>
 
   <footer>
-    v2.1.1 · Verified primary-source dataset (v1.3.5 baseline, Dec 17, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
+    v2.1.2 · Verified primary-source dataset (v1.3.5 baseline, Dec 17, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
   </footer>
 
   <div id="ui-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -2515,9 +2528,7 @@
         if (diff <= 0) return 'ACTIVE';
         var d = Math.floor(diff / 86400000);
         var h = Math.floor((diff % 86400000) / 3600000);
-        var m = Math.floor((diff % 3600000) / 60000);
-        var s = Math.floor((diff % 60000) / 1000);
-        return d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+        return d + 'd ' + String(h).padStart(2, '0') + 'h';
       }
       function tickCountdowns() {
         document.getElementById('cd-jan15').textContent = fmtCountdown('2027-01-15T00:00:00Z');
@@ -2862,7 +2873,7 @@
       renderLedger(false);
       renderPlaybook(false);
       tickCountdowns();
-      setInterval(tickCountdowns, 1000);
+      setInterval(tickCountdowns, 60000);
       initHeroCanvas();
     })();
   </script>
