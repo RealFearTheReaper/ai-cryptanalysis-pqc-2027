@@ -2,6 +2,14 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.3] - 2026-12-18
+### Added
+- Logged Bitcoin Core developer Pieter Wuille's "Waystone" cryptography upgrade proposal on Delving Bitcoin (Dec 17): proposes P2MR-based SegWit v2 `bc1z` outputs pairing `secp521r1` (P-521, optionally hybridized with `secp256k1`) and SHRINCS (`BIP-0363`), drops the "Tripwire" P-521 disabling mechanism after community pushback, makes backup SHRINCS branches optional, and defers ML-DSA due to lattice youth.
+- Logged Circle's on-chain PQ Registry launch (Dec 17): deployed immutable, admin-free `PQRegistry` smart contracts across 27 EVM chains (including Ethereum, Arbitrum, Base, OP Mainnet, Polygon PoS, Avalanche, ZKsync Era, and Arc) plus `PQSignatureLog` on Arc for non-EVM and cold-wallet commit-and-reveal ownership records (records pre-compromise key associations only; does not move funds or make USDC quantum-resistant by itself).
+
+### Changed
+- Synchronized `CHANGELOG.md` and `llms.txt` SemVer metadata with the live v2.1.2 editorial dossier redesign (`v2.1.3`, verified `2026-12-18`).
+
 ## [v1.3.5] - 2026-12-17
 ### Added
 - Logged Kaiyi Zhang's Codex-assisted classical ECDLP preprint ("Elliptic Curve Discrete Logarithms in L[1/2] Time", Dec 15–16): weaker existence theorem (unspecified constant) passed Lean 4 machine checking, while the sharper constant bound (sqrt(12)) awaits human review; even the headline estimate (~2^151 operations on 256-bit curves, >2^2000 per Tim Ruffing) is worse than Pollard's rho (2^128) with zero practical threat today, and any link to OpenAI/Anthropic's private Dec 5 findings remains unverified.
