@@ -917,7 +917,7 @@
         </div>
         <div>
           <div class="brand-title">The 2027 Internet Lock Swap</div>
-          <div class="brand-sub">Primary-Source Briefing · Updated Dec 18, 2026 · v2.1.3</div>
+          <div class="brand-sub">Primary-Source Briefing · Updated Dec 19, 2026 · v2.1.4</div>
         </div>
       </div>
 
@@ -950,7 +950,7 @@
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-kicker-row">
-        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 18, 2026</div>
+        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 19, 2026</div>
         <div class="editorial-tag">Independent Analysis — Sources Provided</div>
       </div>
       <div class="hero-grid">
@@ -1057,7 +1057,7 @@
       </div>
 
       <div class="section-head">
-        <div class="section-eyebrow">The 4 Big Truths · Verified Dec 18, 2026</div>
+        <div class="section-eyebrow">The 4 Big Truths · Verified Dec 19, 2026</div>
         <h2 class="section-title everyday-only">Four Things Everyone Should Know (And the Proof Behind Them)</h2>
         <h2 class="section-title tech-only">Executive Analysis: Four Core Pillars at a Glance</h2>
         <p class="section-desc">Each card gives you the plain-English bottom line in one sentence. Open any card to inspect the exact primary-source evidence.</p>
@@ -1147,7 +1147,7 @@
       </div>
 
       <div class="callout-warn">
-        <strong>Reality Check (Dec 18, 2026):</strong> Zero public exploits exist today. The interactive fire-drill below models a <em>conditional worst-case trigger</em> — if a classical 256-bit elliptic-curve break leaks or is replicated by open-weight AI before websites finish upgrading.
+        <strong>Reality Check (Dec 19, 2026):</strong> Zero public exploits exist today. The interactive fire-drill below models a <em>conditional worst-case trigger</em> — if a classical 256-bit elliptic-curve break leaks or is replicated by open-weight AI before websites finish upgrading.
       </div>
 
       <div class="crisis-stage-shell tone-cyan" id="crisis-shell">
@@ -1297,7 +1297,7 @@
   </main>
 
   <footer>
-    v2.1.3 · Verified primary-source dataset (Dec 18, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
+    v2.1.4 · Verified primary-source dataset (Dec 19, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
   </footer>
 
   <div id="ui-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -1717,6 +1717,27 @@
           ]
         },
         {
+          date: '2026-12-17',
+          cat: 'BTC',
+          catLabel: 'Exchange PQC Roadmap',
+          grade: 'CONFIRMED',
+          title: 'Binance Sets Jan 31, 2027 ML-KEM/ML-DSA Infra Cutoff & End-of-March Cold-Wallet Single-Use Migration',
+          body: 'Binance published its three-part Post-Quantum Roadmap: 100% completion of planned NIST ML-KEM hybrid TLS and ML-DSA upgrades across front-end API gateways, CDN, and backend KMS by January 31, 2027 (~80% done as of Dec 17); migration of eligible Bitcoin and major-coin cold wallets to single-use addresses by the end of March 2027 (explicitly a mitigation, not a substitute for native PQ signatures; users need not move funds); and at least $10M committed to its Post-Quantum Support Program with 57 listed projects engaged.',
+          links: [
+            { text: 'Binance Blog (Dec 17)', url: 'https://www.binance.com/en/blog/security/768346706624897972' },
+            { text: 'Unchained Coverage (Dec 18)', url: 'https://unchainedcrypto.com/binance-gives-itself-until-jan-31-to-finish-planned-post-quantum-upgrades/' }
+          ]
+        },
+        {
+          date: '2026-12-18',
+          cat: 'LABS',
+          catLabel: 'Cloud & OS Acceleration',
+          grade: 'CONFIRMED',
+          title: 'Microsoft Pulls Post-Quantum Transition Target Two Years Earlier to End of 2027',
+          body: 'Citing frontier-AI advances accelerating cryptographic math research, Microsoft moved its target for transitioning critical products and services to hybrid cryptography with PQC two years earlier—from 2029 to the end of 2027—highlighting Azure CTO Mark Russinovich\'s update, MDASH source-code cryptography discovery, Windows 11 / Windows Server 2025 / Windows 365 PQC support, and Azure Catalyst modernization.',
+          links: [{ text: 'Microsoft Responds (Dec 18)', url: 'https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline/' }]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -2002,6 +2023,13 @@
           evidence: 'On Dec 17, Pieter Wuille posted Waystone on Delving Bitcoin (P2MR bc1z outputs with secp521r1 + optional BIP-0363 SHRINCS, dropping Tripwire and deferring ML-DSA), while Circle launched admin-free PQRegistry across 27 EVM chains and PQSignatureLog on Arc for pre-compromise key recordkeeping (explicitly not fund protection).',
           sourceText: 'Delving Bitcoin & Circle Blog (Dec 17)',
           sourceUrl: 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'
+        },
+        {
+          claim: 'Microsoft pulled its hybrid PQC transition deadline two years earlier to the end of 2027 (Dec 18), and Binance set Jan 31 / Mar 31, 2027 PQC infrastructure and single-use cold-wallet targets (Dec 17).',
+          grade: 'CONFIRMED',
+          evidence: 'On Dec 18, Microsoft officially moved its target for transitioning critical products and services to hybrid PQC from 2029 to end of 2027, citing AI cryptanalysis advances. On Dec 17, Binance set Jan 31, 2027 for ML-KEM/ML-DSA API gateway, CDN, and KMS upgrades (~80% complete), end of March 2027 for single-use Bitcoin/major-coin cold wallets, and committed at least $10M across 57 projects.',
+          sourceText: 'Microsoft Responds (Dec 18) & Binance Blog (Dec 17)',
+          sourceUrl: 'https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline/'
         }
       ];
 

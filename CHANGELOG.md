@@ -2,6 +2,11 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.4] - 2026-12-19
+### Added
+- Logged Microsoft's two-year post-quantum timeline acceleration (Dec 18): pulled its target for transitioning critical Microsoft products and services to hybrid cryptography with PQC forward from 2029 to the end of 2027, citing frontier-AI cryptanalysis advances alongside MDASH source-code crypto discovery and Windows 11 / Server 2025 / Windows 365 PQC support.
+- Logged Binance's Post-Quantum Roadmap (Dec 17–18): set January 31, 2027 to complete 100% of planned NIST `ML-KEM` hybrid TLS and `ML-DSA` upgrades across API gateways, CDN, and backend KMS (~80% complete as of Dec 17), targeted end of March 2027 to transition eligible Bitcoin and major-coin cold wallets to single-use addresses (mitigation only; users need not move funds), and committed at least $10M with 57 listed projects engaged.
+
 ## [v2.1.3] - 2026-12-18
 ### Added
 - Logged Bitcoin Core developer Pieter Wuille's "Waystone" cryptography upgrade proposal on Delving Bitcoin (Dec 17): proposes P2MR-based SegWit v2 `bc1z` outputs pairing `secp521r1` (P-521, optionally hybridized with `secp256k1`) and SHRINCS (`BIP-0363`), drops the "Tripwire" P-521 disabling mechanism after community pushback, makes backup SHRINCS branches optional, and defers ML-DSA due to lattice youth.
