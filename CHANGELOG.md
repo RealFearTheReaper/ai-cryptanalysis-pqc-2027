@@ -2,6 +2,11 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.5] - 2026-12-20
+### Added
+- Logged OpenAI's public `openai/math` family 386 release (Dec 19–20, commit `25d68c0`): four model-generated manuscripts and Lean 4 formalizations claiming proofs of the weak Birch and Swinnerton-Dyer (BSD) rank conjecture for elliptic curves over Q (leading-coefficient formula remains open) and finiteness of Tate–Shafarevich groups, alongside MIT mathematician Andrew Sutherland's Dec 20 independent verification passing 48 of 48 Lean kernel and comparator checks across 6 challenges (19,775 modules, standard axioms only; human peer review and Clay Institute evaluation pending).
+- Added a `FALSE` epistemic ledger entry clarifying that OpenAI's BSD elliptic-curve proof concerns rational curves over Q—not finite-field ECDLP (`P-256` / `secp256k1`)—and poses zero attack on TLS or Bitcoin keys.
+
 ## [v2.1.4] - 2026-12-19
 ### Added
 - Logged Microsoft's two-year post-quantum timeline acceleration (Dec 18): pulled its target for transitioning critical Microsoft products and services to hybrid cryptography with PQC forward from 2029 to the end of 2027, citing frontier-AI cryptanalysis advances alongside MDASH source-code crypto discovery and Windows 11 / Server 2025 / Windows 365 PQC support.
