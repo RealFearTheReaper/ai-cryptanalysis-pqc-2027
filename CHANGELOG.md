@@ -2,15 +2,28 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.6] - 2026-12-20
+### Added
+- Logged ZeroSSL's December 14 ECDSA P-384 CA cutover (retiring `ZeroSSL ECC DV SSL CA 2` P-256 in favor of `CA 3` P-384) alongside Sectigo's December 14 P-384 migration across `TIMELINE_EVENTS`, `TRIAGE_CAS`, and `llms.txt`.
+
+### Changed
+- Pruned 8 duplicate `CONFIRMED` vendor announcement rows from `LEDGER_CLAIMS` (28 -> 20 graded claims) so the Rumor vs. Reality ledger focuses strictly on contested rumors, preprints, misconceptions, and foundational statutory/protocol proofs while keeping full release chronology in `TIMELINE_EVENTS`.
+- Consolidated superseded December 14 pre-launch Circle PQ Registry text and updated visitor PQC share to 73% (Cloudflare December 16 Radar Year in Review) across `index.html`, `PQC_RADAR_SERIES`, and `llms.txt`.
+- Normalized all `CHANGELOG.md` entries to 1-byte ASCII `-` hyphens for clean GitHub Release notes.
+
+### Fixed
+- Resolved `TRIAGE_CAS` status contradiction where Sectigo still appeared as unmigrated after its December 14 P-384 cutover, splitting `Sectigo / ZeroSSL` (migrated P-384 chains) from `AWS ACM / Legacy P-256 CAs` (manual action required before March 15, 2027).
+- Replaced hardcoded `Dec 8-17` timeline era pill with a dynamic December range label (`Dec 8-19`), sorted `TIMELINE_EVENTS` chronologically by `date` (fixing 2 out-of-order pairs plus runtime sort), updated stale `Dec 17, 2026` copy to `Dec 20, 2026`, and auto-hydrated hero proof chips (`46` events, `20` graded claims).
+
 ## [v2.1.5] - 2026-12-20
 ### Added
-- Logged OpenAI's public `openai/math` family 386 release (Dec 19–20, commit `25d68c0`): four model-generated manuscripts and Lean 4 formalizations claiming proofs of the weak Birch and Swinnerton-Dyer (BSD) rank conjecture for elliptic curves over Q (leading-coefficient formula remains open) and finiteness of Tate–Shafarevich groups, alongside MIT mathematician Andrew Sutherland's Dec 20 independent verification passing 48 of 48 Lean kernel and comparator checks across 6 challenges (19,775 modules, standard axioms only; human peer review and Clay Institute evaluation pending).
-- Added a `FALSE` epistemic ledger entry clarifying that OpenAI's BSD elliptic-curve proof concerns rational curves over Q—not finite-field ECDLP (`P-256` / `secp256k1`)—and poses zero attack on TLS or Bitcoin keys.
+- Logged OpenAI's public `openai/math` family 386 release (Dec 19-20, commit `25d68c0`): four model-generated manuscripts and Lean 4 formalizations claiming proofs of the weak Birch and Swinnerton-Dyer (BSD) rank conjecture for elliptic curves over Q (leading-coefficient formula remains open) and finiteness of Tate-Shafarevich groups, alongside MIT mathematician Andrew Sutherland's Dec 20 independent verification passing 48 of 48 Lean kernel and comparator checks across 6 challenges (19,775 modules, standard axioms only; human peer review and Clay Institute evaluation pending).
+- Added a `FALSE` epistemic ledger entry clarifying that OpenAI's BSD elliptic-curve proof concerns rational curves over Q - not finite-field ECDLP (`P-256` / `secp256k1`) - and poses zero attack on TLS or Bitcoin keys.
 
 ## [v2.1.4] - 2026-12-19
 ### Added
 - Logged Microsoft's two-year post-quantum timeline acceleration (Dec 18): pulled its target for transitioning critical Microsoft products and services to hybrid cryptography with PQC forward from 2029 to the end of 2027, citing frontier-AI cryptanalysis advances alongside MDASH source-code crypto discovery and Windows 11 / Server 2025 / Windows 365 PQC support.
-- Logged Binance's Post-Quantum Roadmap (Dec 17–18): set January 31, 2027 to complete 100% of planned NIST `ML-KEM` hybrid TLS and `ML-DSA` upgrades across API gateways, CDN, and backend KMS (~80% complete as of Dec 17), targeted end of March 2027 to transition eligible Bitcoin and major-coin cold wallets to single-use addresses (mitigation only; users need not move funds), and committed at least $10M with 57 listed projects engaged.
+- Logged Binance's Post-Quantum Roadmap (Dec 17-18): set January 31, 2027 to complete 100% of planned NIST `ML-KEM` hybrid TLS and `ML-DSA` upgrades across API gateways, CDN, and backend KMS (~80% complete as of Dec 17), targeted end of March 2027 to transition eligible Bitcoin and major-coin cold wallets to single-use addresses (mitigation only; users need not move funds), and committed at least $10M with 57 listed projects engaged.
 
 ## [v2.1.3] - 2026-12-18
 ### Added
@@ -22,16 +35,16 @@ All notable changes to this dossier are documented in this file.
 
 ## [v1.3.5] - 2026-12-17
 ### Added
-- Logged Kaiyi Zhang's Codex-assisted classical ECDLP preprint ("Elliptic Curve Discrete Logarithms in L[1/2] Time", Dec 15–16): weaker existence theorem (unspecified constant) passed Lean 4 machine checking, while the sharper constant bound (sqrt(12)) awaits human review; even the headline estimate (~2^151 operations on 256-bit curves, >2^2000 per Tim Ruffing) is worse than Pollard's rho (2^128) with zero practical threat today, and any link to OpenAI/Anthropic's private Dec 5 findings remains unverified.
+- Logged Kaiyi Zhang's Codex-assisted classical ECDLP preprint ("Elliptic Curve Discrete Logarithms in L[1/2] Time", Dec 15-16): weaker existence theorem (unspecified constant) passed Lean 4 machine checking, while the sharper constant bound (sqrt(12)) awaits human review; even the headline estimate (~2^151 operations on 256-bit curves, >2^2000 per Tim Ruffing) is worse than Pollard's rho (2^128) with zero practical threat today, and any link to OpenAI/Anthropic's private Dec 5 findings remains unverified.
 - Logged UK NCSC's four-part PQC migration roadmap (Dec 16): early-2027 "no regret" TLS 1.3 PQC and supplier-inventory guidance, February 2027 IPsec/PKI/TLS technical guidance updates, and Cyber Assessment Framework (CAF) commentary tied to UK CNI 2031 deadlines.
 - Logged Chrome Certificate Transparency Log Policy enforcement (effective Dec 15): Pending, Qualified, and Usable Chrome-recognized CT logs now reject X.509 submissions containing non-RSA/ECDSA keys or signatures (including ML-DSA, SLH-DSA, and composite keys), locking public web PQC authentication onto Merkle Tree Certificates (MTCs).
-- Logged Ethereum post-quantum escalation (Dec 16–17): Ethereum launched its first joint PQ testnet (second targeted Dec 18; Hegotá Q1 2027 / PQ Ethereum H1 2027 target) while EF researcher Justin Drake urged Tornado Cash BN254 users (>$362M remaining) to withdraw within days.
+- Logged Ethereum post-quantum escalation (Dec 16-17): Ethereum launched its first joint PQ testnet (second targeted Dec 18; Hegotá Q1 2027 / PQ Ethereum H1 2027 target) while EF researcher Justin Drake urged Tornado Cash BN254 users (>$362M remaining) to withdraw within days.
 
 ## [v1.3.4] - 2026-12-16
 ### Added
 - Logged Mozilla's Post-Quantum Transition Policy Agenda (Dec 16): disclosed that 52% of Firefox-initiated secure connections now use post-quantum key exchange and urged governments to enforce public-sector PQC deadlines, reject encryption backdoors, establish coordinated disclosure for AI cryptanalysis, and protect independent researcher access.
 - Logged Cloudflare's 2026 Radar Year in Review (Dec 16): confirmed 73% of HTTPS connections to Cloudflare are now protected by post-quantum encryption (up from ~60% at the start of 2026).
-- Logged Let's Encrypt's ACME post-quantum rollout (Dec 14–15): enabled `ML-DSA-44` ACME account keys in production and enabled hybrid `mlkem768x25519` TLS key exchange on its staging API (targeting early January 2027 for production).
+- Logged Let's Encrypt's ACME post-quantum rollout (Dec 14-15): enabled `ML-DSA-44` ACME account keys in production and enabled hybrid `mlkem768x25519` TLS key exchange on its staging API (targeting early January 2027 for production).
 - Logged Bitcoin `bitcoin/bips` formal assignment of BIP 363 (Dec 15, PR #2407) to SHRINCS (Shrunken SPHINCS), a SHA-256 hash-based semi-stateful post-quantum signature scheme (unmerged draft; cryptography spec only, no consensus/activation timeline).
 
 ## [v1.3.3] - 2026-12-15
@@ -57,7 +70,7 @@ All notable changes to this dossier are documented in this file.
 ### Added
 - Live Q1 2027 countdown strip (`Jan 15`, `Feb 23`, `Mar 15`) and compact 1-sentence hero hook above KPIs on Executive Analysis.
 - Interactive hover/keyboard crosshair scrubbing, shaded 42.2 pp origin-lag band, and live monthly readout on the promoted Post-Quantum TLS Adoption chart.
-- Dual-Coding grayscale-safe SVG schematics and TL;DR-first progressive disclosures on Pillars A–D (auto-expanded on print).
+- Dual-Coding grayscale-safe SVG schematics and TL;DR-first progressive disclosures on Pillars A-D (auto-expanded on print).
 - Visual vertical timeline spine, sticky era jump pills, and 1-tap Domain/Grade filter pills with live counts on Master Chronology.
 - Interactive 4-node horizontal Crisis Severity Track, 2-column Impact Stat Rails, and visual Risk-Meter bars on Leak Crisis Timeline.
 - Clickable stacked Verdict Ratio Bar and 1-tap Debunked Rumors filter on Claims & Sources Ledger.
@@ -70,7 +83,7 @@ All notable changes to this dossier are documented in this file.
 - Added `Ctrl+K` / `Cmd+K` quick-jump Command Palette across all sections, actions, 28 chronology milestones, and 18 graded claims, plus full site-wide WCAG 2.2 SC 1.4.13 tooltips on section tabs, epistemic badges, table headers, and filter controls.
 
 ### Fixed
-- Moved the Executive Hero and scannable 4-row Latest Shifts feed inside View 1 (`#panel-analysis`) with a compact deadline context bar on Tabs 2–5 so tab navigation renders target sections immediately above the fold.
+- Moved the Executive Hero and scannable 4-row Latest Shifts feed inside View 1 (`#panel-analysis`) with a compact deadline context bar on Tabs 2-5 so tab navigation renders target sections immediately above the fold.
 - Enforced closed-tooltip `pointer-events: none` safety, dynamic `scroll-margin-top` focus clearance (WCAG 2.2 SC 2.4.11), `>= 44x44px` coarse-pointer touch targets, and a slim mobile sticky tab bar reclaiming 137px of vertical reading room on `390x844` screens.
 - Flattened nested card-inside-card containers on the Hero KPI strip and CLI Command Builder, raised metadata pills to a `12px` minimum floor, and updated stale KPI/callout/clipboard summary labels to match four-browser March 15 convergence.
 
@@ -78,7 +91,7 @@ All notable changes to this dossier are documented in this file.
 
 ### Added
 - Added Apple Root Program Policy v2.1 (Section 1.7.1: Jan 15, 2027 ban on P-256 CA signing of subscriber certs; Mar 15, 2027 block across all Trust Purposes) and Mozilla Firefox's March 15, 2027 P-256 CA distrust alignment to the chronology, platform cutoff table, claims ledger, and `llms.txt`.
-- Added Cloudflare's December 11 operational rollout (reissuing 100M+ managed edge certs to P-384 chains and leaf keys by Jan 15, 2027; 14x faster P-384 BoringSSL optimizations; Jan–Feb 2027 PQ Tunnel and private ML-DSA Origin CA certs) and Google Trust Services' 60-day lifetime reduction for P-256 intermediates.
+- Added Cloudflare's December 11 operational rollout (reissuing 100M+ managed edge certs to P-384 chains and leaf keys by Jan 15, 2027; 14x faster P-384 BoringSSL optimizations; Jan-Feb 2027 PQ Tunnel and private ML-DSA Origin CA certs) and Google Trust Services' 60-day lifetime reduction for P-256 intermediates.
 
 ### Changed
 - Updated top KPI callout and March 15, 2027 cutoff summary to reflect universal four-browser convergence (Chrome, Edge/WebView2, Apple, and Firefox).
