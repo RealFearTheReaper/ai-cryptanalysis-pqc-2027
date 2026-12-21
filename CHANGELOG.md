@@ -2,6 +2,14 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.7] - 2026-12-21
+### Added
+- Logged Google Trust Services' December 18 production cutover to NIST P-384 ECDSA issuing intermediates (`WE6`-`WE9`, replacing P-256 `WE1`-`WE5`, restoring 90-day validity, and dropping the P-256 `GlobalSign ECC Root CA - R4` chain) alongside opt-in 4096-bit RSA intermediates (`WR6`-`WR9`, defaulting January 2027).
+- Logged Meta Engineering's December 21 post-quantum migration acceleration to end of 2027, including the start of WhatsApp end-to-end encryption (E2EE) hybrid PQC rollout for 1-to-1 chats on mobile and web (expanding H1 2027), hybrid `ML-KEM`/`ML-DSA` defaults for new internal asymmetric keys, and `P-256` to `P-384` hardening.
+
+### Changed
+- Updated `TRIAGE_CAS` for Google Trust Services from transitioning (60-day cap) to migrated (`WE6` P-384 live), synced `LIFE_ITEMS` messaging coverage to include WhatsApp's Dec 21 hybrid PQC E2EE rollout, consolidated `llms.txt` in place, and refreshed verification badges and static fallback counts (`48` events, `20` graded claims, verified `Dec 21, 2026`).
+
 ## [v2.1.6] - 2026-12-20
 ### Added
 - Logged ZeroSSL's December 14 ECDSA P-384 CA cutover (retiring `ZeroSSL ECC DV SSL CA 2` P-256 in favor of `CA 3` P-384) alongside Sectigo's December 14 P-384 migration across `TIMELINE_EVENTS`, `TRIAGE_CAS`, and `llms.txt`.
