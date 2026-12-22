@@ -2,6 +2,13 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.8] - 2026-12-22
+### Added
+- Logged OpenAI's December 21 launch of `GPT-6.2 Cyber` for vetted Daybreak Red defenders, confirmation of model-wide safeguards blocking misuse against widely used modern and post-quantum cryptography, and the `Daybreak for Cryptography` trusted-access pilot for mathematical and security researchers.
+
+### Changed
+- Refreshed verification badges, static fallback counts (`49` events, `20` graded claims, verified `Dec 22, 2026`), and `llms.txt` primary-source summary and index.
+
 ## [v2.1.7] - 2026-12-21
 ### Added
 - Logged Google Trust Services' December 18 production cutover to NIST P-384 ECDSA issuing intermediates (`WE6`-`WE9`, replacing P-256 `WE1`-`WE5`, restoring 90-day validity, and dropping the P-256 `GlobalSign ECC Root CA - R4` chain) alongside opt-in 4096-bit RSA intermediates (`WR6`-`WR9`, defaulting January 2027).
