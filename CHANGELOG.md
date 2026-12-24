@@ -2,6 +2,15 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.9] - 2026-12-24
+### Added
+- Logged Anthropic's December 22 publication of `anthropics/crypto-notes` (222 rough, unreviewed Claude-authored cryptography and complexity notes, MIT/CC0-1.0), including Lean-proved constant-time `P-384`/`P-521` implementations 3.4x-5.3x faster than AWS-LC on AVX-512 IFMA cores (Note `000002`), threshold `ML-DSA` handshakes (Note `000001`), and a 17-chapter review of Bitcoin's December 7 `P-521` + SHRINCS draft proposal (Note `000011`).
+- Logged the December 22 bipartisan U.S. House Intelligence and Financial Services Committees letter urging financial institutions to treat PQC migration as a "cryptographic sprint" (non-statutory; indexed in NIST's NCCoE PQC FAQ on December 23).
+- Added an `UNVERIFIED` epistemic ledger entry clarifying that `anthropics/crypto-notes` theoretical proofs and experimental signers lack independent human peer review and report zero break in live Bitcoin `secp256k1`.
+
+### Changed
+- Refreshed verification badges, static fallback counts (`51` events, `21` graded claims, verified `Dec 24, 2026`), and `llms.txt` primary-source summary and index.
+
 ## [v2.1.8] - 2026-12-22
 ### Added
 - Logged OpenAI's December 21 launch of `GPT-6.2 Cyber` for vetted Daybreak Red defenders, confirmation of model-wide safeguards blocking misuse against widely used modern and post-quantum cryptography, and the `Daybreak for Cryptography` trusted-access pilot for mathematical and security researchers.
