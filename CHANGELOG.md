@@ -2,6 +2,13 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.10] - 2026-12-27
+### Added
+- Logged Google DeepMind's December 27 update to its Generative AI Prohibited Use Policy (explicitly prohibiting reducing the security of widely used cryptography) and rollout of dedicated cryptanalysis safeguards on its latest Gemini models (Carbon and Neon) while preserving defensive PQC porting, Fairwind Program support, textbook study, and formal proof checking (AlphaProof Code).
+
+### Changed
+- Refreshed verification badges, static fallback counts (`52` events, `21` graded claims, verified `Dec 27, 2026`), and `llms.txt` primary-source summary and index.
+
 ## [v2.1.9] - 2026-12-24
 ### Added
 - Logged Anthropic's December 22 publication of `anthropics/crypto-notes` (222 rough, unreviewed Claude-authored cryptography and complexity notes, MIT/CC0-1.0), including Lean-proved constant-time `P-384`/`P-521` implementations 3.4x-5.3x faster than AWS-LC on AVX-512 IFMA cores (Note `000002`), threshold `ML-DSA` handshakes (Note `000001`), and a 17-chapter review of Bitcoin's December 7 `P-521` + SHRINCS draft proposal (Note `000011`).
