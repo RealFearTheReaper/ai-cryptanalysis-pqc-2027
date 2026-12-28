@@ -2,6 +2,14 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.11] - 2026-12-28
+### Added
+- Logged OpenAI's December 25 (merged December 27) `openai/math` PR #11 expansion (Family 387, eight model-generated manuscripts and Lean formalizations claiming the full strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q and abelian varieties over number fields; 764 manuscripts across 382 families; zero finite-field ECDLP impact).
+- Logged Ethereum's December 27-28 merge of Core Standards Track Draft `EIP-8588` ("Disable Post-Quantum Material Registration", commit `61e1cfd`), specifying timestamp-triggered system calls to inhibit `EIP-8483` validator/builder PQ registration contracts and end per-block dequeue calls ahead of Ethereum's post-quantum fork.
+
+### Changed
+- Updated the existing `LEDGER_CLAIMS` BSD entry in place to cover both Family 386 (Dec 19) and Family 387 (Dec 25/27), synced static fallback counts (`54` events, `21` graded claims, verified `Dec 28, 2026`), and consolidated `llms.txt` in place.
+
 ## [v2.1.10] - 2026-12-27
 ### Added
 - Logged Google DeepMind's December 27 update to its Generative AI Prohibited Use Policy (explicitly prohibiting reducing the security of widely used cryptography) and rollout of dedicated cryptanalysis safeguards on its latest Gemini models (Carbon and Neon) while preserving defensive PQC porting, Fairwind Program support, textbook study, and formal proof checking (AlphaProof Code).
