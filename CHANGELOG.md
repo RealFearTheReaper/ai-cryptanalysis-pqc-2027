@@ -2,6 +2,13 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.12] - 2026-12-29
+### Added
+- Logged Ethereum's December 28 (22:29-22:32 UTC) four-EIP Post-Quantum Standards Track Draft merge wave: Core `EIP-8581` (in-place validator XMSS and VRF key rotation), Core `EIP-8585` (codeless post-quantum EOAs, protocol keystore rotation, and `ecrecover` compatibility), Core `EIP-8586` (`0xef0102` application-code delegation for `EIP-8141` PQ keyed accounts), and Networking `EIP-8576` (XMSS-based PQ light-client verification under PQ Orbit `EIP-8558`).
+
+### Changed
+- Refreshed verification badges and static fallback counts (`55` events, `21` graded claims, verified `Dec 29, 2026`) and consolidated the December 28 Ethereum PQ EIP wave in `llms.txt` in place.
+
 ## [v2.1.11] - 2026-12-28
 ### Added
 - Logged OpenAI's December 25 (merged December 27) `openai/math` PR #11 expansion (Family 387, eight model-generated manuscripts and Lean formalizations claiming the full strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q and abelian varieties over number fields; 764 manuscripts across 382 families; zero finite-field ECDLP impact).
