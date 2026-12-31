@@ -2,6 +2,14 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.13] - 2026-12-31
+### Added
+- Logged the December 30 five-agency U.S. Government Follow-Up Joint Statement (ODNI, ONCD, NSA, CISA, NIST) naming priority at-risk algorithms (DSA, deprecated DH groups 22-24, pairing-based ECC, and prime-field elliptic curves other than P-384/P-521 including ECDH/ECDSA P-256 and Ed25519).
+- Logged NIST's December 30 Accelerated Cryptographic Algorithm Transition Timelines superseding SP 800-131A and NIST IR 8547: immediate deprecation of elliptic curves under 384 bits (disallowed after Dec 31, 2027), immediate disallowance of FIPS 186 finite-field DH/MQV, deprecation of RSA and P-384+ after Dec 31, 2028, and general disallowance of quantum-vulnerable public-key algorithms after Dec 31, 2032.
+
+### Changed
+- Upgraded the `LEDGER_CLAIMS` ECC/P-256 target entry from `UNVERIFIED` to `CONFIRMED` following the December 30 five-agency statement, updated the leaf P-256 ledger note with NIST's December 31, 2027 cutoff, refreshed verification badges and static fallback counts (`56` events, `21` graded claims, verified `Dec 31, 2026`), and consolidated `llms.txt` in place.
+
 ## [v2.1.12] - 2026-12-29
 ### Added
 - Logged Ethereum's December 28 (22:29-22:32 UTC) four-EIP Post-Quantum Standards Track Draft merge wave: Core `EIP-8581` (in-place validator XMSS and VRF key rotation), Core `EIP-8585` (codeless post-quantum EOAs, protocol keystore rotation, and `ecrecover` compatibility), Core `EIP-8586` (`0xef0102` application-code delegation for `EIP-8141` PQ keyed accounts), and Networking `EIP-8576` (XMSS-based PQ light-client verification under PQ Orbit `EIP-8558`).

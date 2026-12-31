@@ -917,7 +917,7 @@
         </div>
         <div>
           <div class="brand-title">The 2027 Internet Lock Swap</div>
-          <div class="brand-sub">Primary-Source Briefing · Updated Dec 29, 2026 · v2.1.12</div>
+          <div class="brand-sub">Primary-Source Briefing · Updated Dec 31, 2026 · v2.1.13</div>
         </div>
       </div>
 
@@ -938,7 +938,7 @@
     <nav class="subnav" aria-label="Briefing chapters">
       <div class="subnav-inner" role="tablist">
         <button type="button" class="tab-btn tone-cyan" role="tab" id="tab-analysis" data-tab="analysis" aria-selected="true" aria-controls="panel-analysis">1. The Big Picture</button>
-        <button type="button" class="tab-btn tone-sky" role="tab" id="tab-chronology" data-tab="chronology" aria-selected="false" aria-controls="panel-chronology">2. How It Unfolded <span class="tab-count" id="count-tab-tl">55</span></button>
+        <button type="button" class="tab-btn tone-sky" role="tab" id="tab-chronology" data-tab="chronology" aria-selected="false" aria-controls="panel-chronology">2. How It Unfolded <span class="tab-count" id="count-tab-tl">56</span></button>
         <button type="button" class="tab-btn tone-crimson" role="tab" id="tab-crisis" data-tab="crisis" aria-selected="false" aria-controls="panel-crisis">3. What If It Leaks?</button>
         <button type="button" class="tab-btn tone-violet" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="panel-ledger">4. Rumor vs. Reality <span class="tab-count" id="count-tab-ledger">21</span></button>
         <button type="button" class="tab-btn tone-emerald" role="tab" id="tab-playbook" data-tab="playbook" aria-selected="false" aria-controls="panel-playbook">5. Site Owner Playbook</button>
@@ -950,7 +950,7 @@
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-kicker-row">
-        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 29, 2026</div>
+        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 31, 2026</div>
         <div class="editorial-tag">Independent Analysis — Sources Provided</div>
       </div>
       <div class="hero-grid">
@@ -962,10 +962,10 @@
           <p class="hero-sub tech-only">Unreleased Anthropic and OpenAI models discovered classical weaknesses in deployed public-key math — triggering hard Q1 2027 browser bans on ECDSA P-256 CA chains, with zero public exploits today.</p>
 
           <div class="hero-chips">
-            <span class="chip everyday-only" id="hero-tl-everyday">55 Verified Events</span>
+            <span class="chip everyday-only" id="hero-tl-everyday">56 Verified Events</span>
             <span class="chip everyday-only" id="hero-lg-everyday">21 Fact Checks</span>
             <span class="chip everyday-only">4 Browser Deadlines</span>
-            <span class="chip tech-only" id="hero-tl-tech">55 Primary-Source Events</span>
+            <span class="chip tech-only" id="hero-tl-tech">56 Primary-Source Events</span>
             <span class="chip tech-only" id="hero-lg-tech">21 Graded Claims</span>
             <span class="chip tech-only">NIST ML-KEM &amp; ML-DSA Unaffected</span>
           </div>
@@ -1057,7 +1057,7 @@
       </div>
 
       <div class="section-head">
-        <div class="section-eyebrow">The 4 Big Truths · Verified Dec 29, 2026</div>
+        <div class="section-eyebrow">The 4 Big Truths · Verified Dec 31, 2026</div>
         <h2 class="section-title everyday-only">Four Things Everyone Should Know (And the Proof Behind Them)</h2>
         <h2 class="section-title tech-only">Executive Analysis: Four Core Pillars at a Glance</h2>
         <p class="section-desc">Each card gives you the plain-English bottom line in one sentence. Open any card to inspect the exact primary-source evidence.</p>
@@ -1147,7 +1147,7 @@
       </div>
 
       <div class="callout-warn">
-        <strong>Reality Check (Dec 29, 2026):</strong> Zero public exploits exist today. The interactive fire-drill below models a <em>conditional worst-case trigger</em> — if a classical 256-bit elliptic-curve break leaks or is replicated by open-weight AI before websites finish upgrading.
+        <strong>Reality Check (Dec 31, 2026):</strong> Zero public exploits exist today. The interactive fire-drill below models a <em>conditional worst-case trigger</em> — if a classical 256-bit elliptic-curve break leaks or is replicated by open-weight AI before websites finish upgrading.
       </div>
 
       <div class="crisis-stage-shell tone-cyan" id="crisis-shell">
@@ -1297,7 +1297,7 @@
   </main>
 
   <footer>
-    v2.1.12 · Verified primary-source dataset (Dec 29, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
+    v2.1.13 · Verified primary-source dataset (Dec 31, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
   </footer>
 
   <div id="ui-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -1848,6 +1848,18 @@
           ]
         },
         {
+          date: '2026-12-30',
+          cat: 'GOV',
+          catLabel: 'U.S. Gov & NIST Cutoffs',
+          grade: 'CONFIRMED',
+          title: 'Five U.S. Agencies Name Priority At-Risk Algorithms (P-256, Ed25519, DSA, Pairing ECC); NIST Deprecates Sub-384-Bit Curves Immediately & Pulls Disallowance to 2027/2032',
+          body: 'In a landmark follow-up to the December 2 advisory, ODNI, ONCD, NSA, CISA, and NIST jointly named the specific algorithms prioritized for accelerated PQC migration due to frontier AI ("SI") lab discoveries: DSA, deprecated Diffie-Hellman groups (IKE groups 22\u201324), elliptic-curve pairing-based cryptography (flagged alongside DSA and deprecated DH as "most vulnerable" for immediate mitigation), and prime-field elliptic curves other than P-384 or P-521 (explicitly naming ECDH P-256, ECDSA P-256, and Ed25519). Simultaneously, NIST published an accelerated algorithm transition schedule (with downloadable JSON/CSV tables) that supersedes SP 800-131A and NIST IR 8547: elliptic curves smaller than 384 bits (including P-256 and Ed25519) are deprecated immediately and disallowed after December 31, 2027 (except legacy signature verification and key recomputation); FIPS 186 finite-field DH/MQV is disallowed immediately; RSA, P-384, and larger curves are deprecated after December 31, 2028; and quantum-vulnerable public-key algorithms are planned to be generally disallowed after December 31, 2032 (three years earlier than 2035). NIST reaffirmed full confidence in ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205).',
+          links: [
+            { text: '5-Agency USG Follow-Up Joint Statement (Dec 30)', url: 'https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography' },
+            { text: 'NIST Accelerated Transition Timelines (Dec 30)', url: 'https://www.nist.gov/news-events/news/2026/12/accelerating-cryptographic-algorithm-transition-timelines' }
+          ]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -2003,10 +2015,10 @@
         },
         {
           claim: 'The undisclosed Oct–Nov AI discoveries specifically target Elliptic Curve Cryptography (ECC) / P-256.',
-          grade: 'UNVERIFIED',
-          evidence: 'Reported by The New York Times (Dec 7–8) and Bruce Schneier (Dec 3–4) via unnamed sources, and strongly implied by NSA PP-26-4956 and Chrome\'s P-256 cutoff, but neither labs nor NSA have confirmed the exact curve on the record.',
-          sourceText: 'TechCrunch / NYT Recap',
-          sourceUrl: 'https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/'
+          grade: 'CONFIRMED',
+          evidence: 'On December 30, 2026, five U.S. agencies (ODNI, ONCD, NSA, CISA, and NIST) issued a follow-up joint statement explicitly naming priority migration targets in light of frontier AI lab discoveries: DSA, deprecated Diffie-Hellman groups (IKE 22–24), elliptic-curve pairing-based cryptography, and prime-field elliptic curves other than P-384 or P-521 (specifically naming ECDH P-256, ECDSA P-256, and Ed25519). NIST simultaneously deprecated all curves under 384 bits (disallowed after Dec 31, 2027), though exact attack methods and compute costs remain undisclosed.',
+          sourceText: '5-Agency USG Joint Statement & NIST (Dec 30)',
+          sourceUrl: 'https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography'
         },
         {
           claim: 'The NSA lacks unilateral statutory power to classify private mathematical or AI cryptanalysis discoveries.',
@@ -2039,7 +2051,7 @@
         {
           claim: 'Your own website\'s leaf ECDSA P-256 key triggers Chrome\'s March 15, 2027 full-page warning.',
           grade: 'FALSE',
-          evidence: 'Chrome\'s March 15, 2027 distrust applies strictly to Root and Intermediate CA keys using ECDSA P-256. Subscriber leaf keys remain exempt for now, though migrating to P-384 or RSA-3072 is recommended.',
+          evidence: 'Chrome\'s March 15, 2027 distrust applies strictly to Root and Intermediate CA keys using ECDSA P-256. Subscriber leaf keys remain exempt from the March 15 browser warning, though NIST\'s December 30 schedule now deprecates P-256 immediately and disallows new P-256 signatures and key exchanges after December 31, 2027.',
           sourceText: 'Google Chrome Security Blog',
           sourceUrl: 'https://blog.google/security/keeping-https-connections-safe-in-chrome/'
         },
@@ -2115,7 +2127,7 @@
           badgeText: '✓ Safe Today',
           headline: 'Your bank logins and card payments are safe right now.',
           bodyEveryday: 'Nobody has a working public tool to break these locks today. Major banks and payment networks are already swapping their behind-the-scenes certificates well ahead of the March 15, 2027 browser deadline.',
-          bodyTech: 'Zero public exploits exist as of Dec 29, 2026. Over 73% of human HTTPS edge traffic already negotiates hybrid TLS 1.3 (X25519MLKEM768); major financial CAs are rotating off ECDSA P-256 intermediates to P-384/RSA-3072+.',
+          bodyTech: 'Zero public exploits exist as of Dec 31, 2026. Over 73% of human HTTPS edge traffic already negotiates hybrid TLS 1.3 (X25519MLKEM768); major financial CAs are rotating off ECDSA P-256 intermediates to P-384/RSA-3072+.',
           action: 'Nothing to do right now — just keep Chrome, Safari, Edge, or Firefox updated automatically.',
           proof: 'Google Chrome (Dec 3), Microsoft (Dec 4), Apple, and Mozilla enforce March 15, 2027 P-256 CA distrust; Cloudflare Radar reports 73% visitor PQC TLS coverage.'
         },
@@ -2137,7 +2149,7 @@
           bodyEveryday: 'Passkeys are still far safer than regular passwords against phishing. Because many passkeys use 256-bit math under the hood, big login providers will transition them smoothly if a real threat ever leaks.',
           bodyTech: 'FIDO2/WebAuthn passkeys and ES256 OIDC JWTs commonly use P-256. With zero public exploits today they remain secure; under a public leak scenario, IdPs would rotate signing keys to ES384/RS256.',
           action: 'Keep using passkeys and 2FA. No need to delete or replace them today.',
-          proof: 'Covered in the Crisis Blast-Radius Matrix: zero active exploits as of Dec 29, 2026; identity providers have documented rotation paths to ES384/PS384.'
+          proof: 'Covered in the Crisis Blast-Radius Matrix: zero active exploits as of Dec 31, 2026; identity providers have documented rotation paths to ES384/PS384.'
         },
         {
           id: 'crypto', emoji: '₿', name: 'Bitcoin & Crypto', mini: 'Higher risk if math leaks',
