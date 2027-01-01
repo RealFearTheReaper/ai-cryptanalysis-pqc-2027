@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The 2027 Internet Lock Swap — AI, Encryption &amp; What Changes by March 15">
-  <meta name="twitter:description" content="Interactive plain-English &amp; primary-source briefing: everyday safety checker, 3-tap lock explainer, 51-event chronology, and Q1 2027 browser cutoffs.">
+  <meta name="twitter:description" content="Interactive plain-English &amp; primary-source briefing: everyday safety checker, 3-tap lock explainer, 59-event chronology, and Q1 2027 browser cutoffs.">
   <meta name="twitter:image" content="https://realfearthereaper.github.io/ai-cryptanalysis-pqc-2027/assets/og-preview.png">
   <style>
     :root {
@@ -917,7 +917,7 @@
         </div>
         <div>
           <div class="brand-title">The 2027 Internet Lock Swap</div>
-          <div class="brand-sub">Primary-Source Briefing · Updated Dec 31, 2026 · v2.1.13</div>
+          <div class="brand-sub">Primary-Source Briefing · Updated Jan 1, 2027 · v2.1.14</div>
         </div>
       </div>
 
@@ -938,7 +938,7 @@
     <nav class="subnav" aria-label="Briefing chapters">
       <div class="subnav-inner" role="tablist">
         <button type="button" class="tab-btn tone-cyan" role="tab" id="tab-analysis" data-tab="analysis" aria-selected="true" aria-controls="panel-analysis">1. The Big Picture</button>
-        <button type="button" class="tab-btn tone-sky" role="tab" id="tab-chronology" data-tab="chronology" aria-selected="false" aria-controls="panel-chronology">2. How It Unfolded <span class="tab-count" id="count-tab-tl">56</span></button>
+        <button type="button" class="tab-btn tone-sky" role="tab" id="tab-chronology" data-tab="chronology" aria-selected="false" aria-controls="panel-chronology">2. How It Unfolded <span class="tab-count" id="count-tab-tl">59</span></button>
         <button type="button" class="tab-btn tone-crimson" role="tab" id="tab-crisis" data-tab="crisis" aria-selected="false" aria-controls="panel-crisis">3. What If It Leaks?</button>
         <button type="button" class="tab-btn tone-violet" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="panel-ledger">4. Rumor vs. Reality <span class="tab-count" id="count-tab-ledger">21</span></button>
         <button type="button" class="tab-btn tone-emerald" role="tab" id="tab-playbook" data-tab="playbook" aria-selected="false" aria-controls="panel-playbook">5. Site Owner Playbook</button>
@@ -950,7 +950,7 @@
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-kicker-row">
-        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Dec 31, 2026</div>
+        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Zero Public Exploits Today · Verified Jan 1, 2027</div>
         <div class="editorial-tag">Independent Analysis — Sources Provided</div>
       </div>
       <div class="hero-grid">
@@ -962,10 +962,10 @@
           <p class="hero-sub tech-only">Unreleased Anthropic and OpenAI models discovered classical weaknesses in deployed public-key math — triggering hard Q1 2027 browser bans on ECDSA P-256 CA chains, with zero public exploits today.</p>
 
           <div class="hero-chips">
-            <span class="chip everyday-only" id="hero-tl-everyday">56 Verified Events</span>
+            <span class="chip everyday-only" id="hero-tl-everyday">59 Verified Events</span>
             <span class="chip everyday-only" id="hero-lg-everyday">21 Fact Checks</span>
             <span class="chip everyday-only">4 Browser Deadlines</span>
-            <span class="chip tech-only" id="hero-tl-tech">56 Primary-Source Events</span>
+            <span class="chip tech-only" id="hero-tl-tech">59 Primary-Source Events</span>
             <span class="chip tech-only" id="hero-lg-tech">21 Graded Claims</span>
             <span class="chip tech-only">NIST ML-KEM &amp; ML-DSA Unaffected</span>
           </div>
@@ -1057,7 +1057,7 @@
       </div>
 
       <div class="section-head">
-        <div class="section-eyebrow">The 4 Big Truths · Verified Dec 31, 2026</div>
+        <div class="section-eyebrow">The 4 Big Truths · Verified Jan 1, 2027</div>
         <h2 class="section-title everyday-only">Four Things Everyone Should Know (And the Proof Behind Them)</h2>
         <h2 class="section-title tech-only">Executive Analysis: Four Core Pillars at a Glance</h2>
         <p class="section-desc">Each card gives you the plain-English bottom line in one sentence. Open any card to inspect the exact primary-source evidence.</p>
@@ -1297,7 +1297,7 @@
   </main>
 
   <footer>
-    v2.1.13 · Verified primary-source dataset (Dec 31, 2026) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
+    v2.1.14 · Verified primary-source dataset (Jan 1, 2027) · Zero external tracking · Works offline &amp; prints cleanly in grayscale.
   </footer>
 
   <div id="ui-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -1860,6 +1860,32 @@
           ]
         },
         {
+          date: '2026-12-30',
+          cat: 'BTC',
+          catLabel: 'Bitcoin PQ Specs',
+          grade: 'CONFIRMED',
+          title: 'Bitcoin Waystone Authors Open Three Draft BIPs (P2MR, Wayscript & P-521 Schnorr) With Standalone secp256k1 Compromise',
+          body: 'Bitcoin developers (instagibbs, murchandamus, real-or-random, alongside Matt Corallo announcing the revision) opened three coordinated draft BIP pull requests in BitcoinWaystone/bips: PR #1 (Wayscript validation rules), PR #2 (Waystone Pay-to-Merkle-Root outputs replacing BIP-360), and PR #3 (131-byte Schnorr signatures over secp521r1 / P-521 adapted from BIP-340). To broaden soft-fork consensus after pushback on the Dec 17 draft, the revision permits standalone secp256k1 spending paths alongside optional P-521 and hash-based SHRINCS (BIP-363), rules out coin-freezing rules, and defers activation parameters.',
+          links: [
+            { text: 'BitcoinWaystone/bips PR #2 (Waystone Draft)', url: 'https://github.com/BitcoinWaystone/bips/pull/2' },
+            { text: 'PR #1 (Wayscript)', url: 'https://github.com/BitcoinWaystone/bips/pull/1' },
+            { text: 'PR #3 (secp521r1 Schnorr)', url: 'https://github.com/BitcoinWaystone/bips/pull/3' }
+          ]
+        },
+        {
+          date: '2026-12-31',
+          cat: 'AI',
+          catLabel: 'AI Research',
+          grade: 'CONFIRMED',
+          title: 'OpenAI Expands openai/math to 821 Manuscripts Across 386 Families (PR #12: Family 389 Arithmetic Tensor Curve; Zero ECC Impact)',
+          body: 'On December 31 (22:34 UTC, PR #12, commit a2bbc6f), OpenAI expanded openai/math from 764 manuscripts / 382 families to 821 manuscripts across 386 families (~42% top-line results Lean-formalized), adding four new model-generated families headlined by Family 389 ("The arithmetic tensor curve", Papers I-XXIX plus reading guide) claiming proofs of the Grand Riemann Hypothesis, Generalized Ramanujan Conjecture, global Langlands for GL_n, strong Artin, Hasse-Weil, Fontaine-Mazur (weights 0-1), and Bloch-Kato orders of vanishing, alongside Families 388 (3D Navier-Stokes blowup), 390 (vacuum cosmic censorship), and 391 (Newtonian explosions). OpenAI labels the repo "raw research data" without journal peer review; MIT mathematician Andrew Sutherland posted Lean verification files for Family 389 Bloch-Kato on January 1, 2027. These number-field and analytic results have zero impact on finite-field ECDLP (P-256 / secp256k1).',
+          links: [
+            { text: 'openai/math PR #12 (Dec 31)', url: 'https://github.com/openai/math/pull/12' },
+            { text: 'Family 389 Reading Guide', url: 'https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/README.md' },
+            { text: 'MIT Lean Verification Files (Jan 1)', url: 'https://math.mit.edu/~drew/arithmetic-tensor-curve/' }
+          ]
+        },
+        {
           date: '2027-01-01',
           cat: 'DEADLINE',
           catLabel: '2027 Cutoff',
@@ -1867,6 +1893,17 @@
           title: 'NSA CNSA 2.0 Mandatory Acquisition Threshold Begins',
           body: 'New National Security Systems acquisitions must support CNSA 2.0 quantum-resistant algorithms (ML-KEM-1024, ML-DSA-87) starting January 1, 2027.',
           links: [{ text: 'NSA Dec 2 Advisory Context', url: 'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities' }]
+        },
+        {
+          date: '2027-01-01',
+          cat: 'BTC',
+          catLabel: 'Ethereum PQ Specs',
+          grade: 'CONFIRMED',
+          title: 'Ethereum Overhauls Post-Quantum Deposit System Contract Spec (EIP-8394) With Registry & Dual Execution Request Types',
+          body: 'Across December 31, 2026 (commit 13161a6) and January 1, 2027 (commits 4ef5bd4 and 77f1e26), Ethereum researchers overhauled Core Standards Track Draft EIP-8394 ("Post-Quantum Deposit System Contract", requiring EIP-7685 and EIP-8483), specifying a registry-backed execution-layer system contract for post-quantum validator and builder deposits and top-ups where operators can preregister a PQ configuration for a separate funder to finalize, forwarding deposits to the consensus layer via two dedicated execution request types.',
+          links: [
+            { text: 'EIP-8394: Post-Quantum Deposit System Contract', url: 'https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8394.md' }
+          ]
         },
         {
           date: '2027-01-15',
@@ -2127,7 +2164,7 @@
           badgeText: '✓ Safe Today',
           headline: 'Your bank logins and card payments are safe right now.',
           bodyEveryday: 'Nobody has a working public tool to break these locks today. Major banks and payment networks are already swapping their behind-the-scenes certificates well ahead of the March 15, 2027 browser deadline.',
-          bodyTech: 'Zero public exploits exist as of Dec 31, 2026. Over 73% of human HTTPS edge traffic already negotiates hybrid TLS 1.3 (X25519MLKEM768); major financial CAs are rotating off ECDSA P-256 intermediates to P-384/RSA-3072+.',
+          bodyTech: 'Zero public exploits exist as of Jan 1, 2027. Over 73% of human HTTPS edge traffic already negotiates hybrid TLS 1.3 (X25519MLKEM768); major financial CAs are rotating off ECDSA P-256 intermediates to P-384/RSA-3072+.',
           action: 'Nothing to do right now — just keep Chrome, Safari, Edge, or Firefox updated automatically.',
           proof: 'Google Chrome (Dec 3), Microsoft (Dec 4), Apple, and Mozilla enforce March 15, 2027 P-256 CA distrust; Cloudflare Radar reports 73% visitor PQC TLS coverage.'
         },
@@ -2149,7 +2186,7 @@
           bodyEveryday: 'Passkeys are still far safer than regular passwords against phishing. Because many passkeys use 256-bit math under the hood, big login providers will transition them smoothly if a real threat ever leaks.',
           bodyTech: 'FIDO2/WebAuthn passkeys and ES256 OIDC JWTs commonly use P-256. With zero public exploits today they remain secure; under a public leak scenario, IdPs would rotate signing keys to ES384/RS256.',
           action: 'Keep using passkeys and 2FA. No need to delete or replace them today.',
-          proof: 'Covered in the Crisis Blast-Radius Matrix: zero active exploits as of Dec 31, 2026; identity providers have documented rotation paths to ES384/PS384.'
+          proof: 'Covered in the Crisis Blast-Radius Matrix: zero active exploits as of Jan 1, 2027; identity providers have documented rotation paths to ES384/PS384.'
         },
         {
           id: 'crypto', emoji: '₿', name: 'Bitcoin & Crypto', mini: 'Higher risk if math leaks',
@@ -2451,7 +2488,7 @@
           { id: 'DEC_1_3', label: 'Dec 1–3', tone: 'tone-violet' },
           { id: 'DEC_4_7', label: 'Dec 4–7', tone: 'tone-amber' },
           { id: 'DEC_8_PLUS', label: getLatestDecDayLabel(), tone: 'tone-emerald' },
-          { id: 'Q1_2027', label: 'Q1 2027 Cutoffs', tone: 'tone-crimson' }
+          { id: 'Q1_2027', label: 'Q1 2027 Sprint & Cutoffs', tone: 'tone-crimson' }
         ];
         document.getElementById('era-pills').innerHTML = '<span class="filter-label">Era</span>' + eras.map(function (e) {
           var cnt = e.id === 'ALL' ? TIMELINE_EVENTS.length : TIMELINE_EVENTS.filter(function (ev) { return classifyEra(ev) === e.id; }).length;

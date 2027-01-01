@@ -2,6 +2,15 @@
 
 All notable changes to this dossier are documented in this file.
 
+## [v2.1.14] - 2027-01-01
+### Added
+- Logged the December 30 Bitcoin Waystone three-BIP draft PR wave in `BitcoinWaystone/bips` (PR #1 Wayscript, PR #2 Waystone P2MR replacing BIP-360, PR #3 secp521r1 Schnorr) introducing the standalone `secp256k1` spending-path compromise while ruling out coin freezing and deferring activation parameters.
+- Logged OpenAI's December 31 `openai/math` PR #12 expansion (commit `a2bbc6f`, 821 manuscripts across 386 families, ~42% Lean-formalized), headlined by Family 389 ("The arithmetic tensor curve", Papers I-XXIX claiming Grand RH, Generalized Ramanujan, global Langlands for GL_n, and Bloch-Kato) plus January 1 MIT Lean verification files, with zero finite-field ECDLP impact.
+- Logged Ethereum's December 31-January 1 overhaul of Core Standards Track Draft `EIP-8394` ("Post-Quantum Deposit System Contract", commits `13161a6`, `4ef5bd4`, and `77f1e26`) defining a registry-backed execution-layer PQ validator/builder deposit contract with two dedicated `EIP-7685` execution request types.
+
+### Changed
+- Updated the Q1 2027 timeline era pill from `Q1 2027 Cutoffs` to `Q1 2027 Sprint & Cutoffs` for `2027-01+` milestones, refreshed verification badges and static fallback counts (`59` events, `21` graded claims, verified `Jan 1, 2027`), and consolidated `llms.txt` in place.
+
 ## [v2.1.13] - 2026-12-31
 ### Added
 - Logged the December 30 five-agency U.S. Government Follow-Up Joint Statement (ODNI, ONCD, NSA, CISA, NIST) naming priority at-risk algorithms (DSA, deprecated DH groups 22-24, pairing-based ECC, and prime-field elliptic curves other than P-384/P-521 including ECDH/ECDSA P-256 and Ed25519).
